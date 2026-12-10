@@ -374,31 +374,9 @@
       <!-- 2. THE GAME SELECTOR ROW -->
       <div id="gameSelectorRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5" role="tablist" aria-label="Game Projects Selector">
         
-        <!-- Card 1: Banana Farm Chaos (Active by Default) -->
-        <button type="button" role="tab" aria-selected="true" data-game-id="banana-farm-chaos"
+        <!-- 1,000,000 Copies Sold (Active by Default) -->
+        <button type="button" role="tab" aria-selected="true" data-game-id="1000000-copies-sold"
                 class="game-card group relative text-left rounded-2xl border-2 border-[#55DCE8] bg-[#132b35]/95 backdrop-blur-md ring-1 ring-[#55DCE8]/40 p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.3),0_0_25px_rgba(85,220,232,0.3)]">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="assets/bob.png" alt="Banana Farm Chaos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#55DCE8]/50 text-[#55DCE8] backdrop-blur-sm shadow-[0_0_8px_rgba(85,220,232,0.2)]">
-                  Flagship
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2] group-hover:text-white transition-colors">Banana Farm Chaos</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_8px_#55DCE8] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#55DCE8] block mt-0.5">In Development / Flagship</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- 1,000,000 Copies Sold -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="1000000-copies-sold"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
           <div class="space-y-2.5 w-full">
             <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
               <img src="https://img.itch.zone/aW1nLzMzMTA2Mjg2LnBuZw==/508x254%23b/8qLGbU.png" alt="1,000,000 Copies Sold" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -411,9 +389,31 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">1,000,000 Copies Sold</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
+                <span class="status-dot w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_8px_#55DCE8] shrink-0"></span>
               </div>
               <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Banana Farm Chaos -->
+        <button type="button" role="tab" aria-selected="false" data-game-id="banana-farm-chaos"
+                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
+          <div class="space-y-2.5 w-full">
+            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
+              <img src="assets/bob.png" alt="Banana Farm Chaos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="absolute top-2 left-2 pointer-events-none">
+                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#55DCE8]/50 text-[#55DCE8] backdrop-blur-sm shadow-[0_0_8px_rgba(85,220,232,0.2)]">
+                  Flagship
+                </span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="text-sm font-semibold text-[#E8F1F2] group-hover:text-white transition-colors">Banana Farm Chaos</h3>
+                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
+              </div>
+              <span class="text-[11px] font-mono text-[#55DCE8] block mt-0.5">In Development / Flagship</span>
             </div>
           </div>
         </button>
@@ -497,10 +497,10 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="detailBadgeRole" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8]">
-                  Solo Gameplay Programmer &amp; Designer
+                  Developer (HushGames24)
                 </span>
-                <span id="detailBadgeStatus" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#18343A]/90 border border-[#55DCE8]/40 text-[#55DCE8] shadow-[0_0_10px_rgba(85,220,232,0.15)]">
-                  In Development / Flagship
+                <span id="detailBadgeStatus" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8]">
+                  Shipped on itch.io
                 </span>
               </div>
 
@@ -510,7 +510,7 @@
                   <span>▶ Trailer</span>
                 </button>
                 <button id="mediaTabScreenshots" type="button" class="px-3 py-1 rounded-md bg-[#132b35] text-[#55DCE8] border border-[#55DCE8]/40 shadow-sm font-medium transition-all cursor-pointer flex items-center gap-1.5">
-                  <span>📷 Screenshots (<span id="screenshotsCount">11</span>)</span>
+                  <span>📷 Screenshots (<span id="screenshotsCount">6</span>)</span>
                 </button>
               </div>
             </div>
@@ -525,10 +525,10 @@
 
               <!-- 2. Screenshot Gallery Main Display -->
               <div id="screenshotView" class="w-full h-full relative group flex items-center justify-center bg-black">
-                <img id="detailMainScreenshot" src="assets/bananafarm (3).png" alt="Gameplay screenshot preview" class="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300">
+                <img id="detailMainScreenshot" src="https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDg0Mi5wbmc=/original/t%2FgJbz.png" alt="Gameplay screenshot preview" class="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300">
                 <div class="absolute bottom-3 right-3 pointer-events-none">
                   <span id="screenshotCounterBadge" class="px-2.5 py-1 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm shadow-md">
-                    1 / 11
+                    1 / 6
                   </span>
                 </div>
               </div>
@@ -567,7 +567,7 @@
 
             <!-- Media Bar Sub-footer with Caption -->
             <div class="pt-2 border-t border-[#18343A] flex items-center justify-between text-xs font-mono">
-              <span id="detailFooterCaption" class="text-[#8BA3A8]">Management Loop, NPC AI &amp; Gameplay Systems</span>
+              <span id="detailFooterCaption" class="text-[#8BA3A8]">Windows Release · December 2026 · 20–30 Minutes</span>
             </div>
 
           </div>
@@ -580,83 +580,19 @@
               <!-- Header & Role -->
               <div>
                 <span id="detailCategory" class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">
-                  Farm Management Simulation
+                  First-Person Filipino Psychological Horror
                 </span>
                 <h3 id="detailTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#E8F1F2] mt-1">
-                  Banana Farm Chaos
+                  1,000,000 Copies Sold
                 </h3>
                 <p id="detailRole" class="text-xs font-mono text-[#8BA3A8] mt-1">
-                  Role: Solo Gameplay Programmer &amp; Designer
+                  Role: Developer (HushGames24)
                 </p>
               </div>
 
               <!-- Project Narrative & Features Presentation -->
               <div id="detailNarrativeContainer" class="space-y-3 pt-1 text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
-                <p>
-                  A first-person farm and retail simulation currently in development, built in Unity and C#.
-                </p>
-                <div class="space-y-2">
-                  <p class="text-[#E8F1F2] font-medium">The current playable build lets players:</p>
-                  <ul class="space-y-1.5 text-[#8BA3A8]">
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Farm and harvest bananas</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Manage and stock produce stalls</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Handle physical cashier and change interactions</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Build and place farm structures</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Pick up, carry, and manage items through an inventory system</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Interact with customers and NPCs</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span>Deal with banana thieves and farm security</span>
-                    </li>
-                  </ul>
-                </div>
-                <p>
-                  The project is currently in development with a playable core gameplay loop. The main goal is creating and polishing game mechanics that work well together, while also making the game fun and adding more features over time.
-                </p>
-                <p class="text-[#8BA3A8]">
-                  <strong class="text-[#E8F1F2] font-medium">Note:</strong> This project is still in active development, so the current build may contain bugs, unfinished features, or temporary implementations.
-                </p>
-
-                <!-- Technical Architecture (Compact Summary) -->
-                <div class="pt-3 border-t border-[#18343A] space-y-2">
-                  <h4 class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold">Technical Architecture</h4>
-                  <ul class="space-y-1.5 text-xs text-[#8BA3A8]">
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-medium">Gameplay:</strong> ScriptableObjects, events, modular systems</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-medium">NPCs:</strong> NavMesh navigation and AI behaviors</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-medium">Interactions:</strong> Item pickup, inventory, and placement</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-medium">Optimization:</strong> Object pooling and GPU instancing</span>
-                    </li>
-                  </ul>
-                </div>
+                <p>Your latest game sells a million copies. After the studio celebrates, you head home late at night and find a stranger outside your apartment. Over the next three days, familiar routines give way to increasingly unsettling encounters.</p>
               </div>
 
               <!-- Engine & Language Tech Tags -->
@@ -1754,7 +1690,7 @@
     const detailTags = document.getElementById('detailTags');
     const detailRightActionContainer = document.getElementById('detailRightActionContainer');
 
-    let currentActiveGameId = "banana-farm-chaos";
+    let currentActiveGameId = document.querySelector('#gameSelectorRow [aria-selected="true"]').dataset.gameId;
     let currentActiveMediaMode = "trailer"; // "trailer" | "screenshots"
     let currentScreenshotIndex = 0;
 
@@ -2481,9 +2417,8 @@
     renderModelButtons();
     updateModelViewer();
 
-    // Initialize Default State on Page Load (Banana Farm Chaos)
-    updateActiveCardVisuals('banana-farm-chaos');
-    renderDetail('banana-farm-chaos');
+    // Render the initially selected project.
+    renderDetail(currentActiveGameId);
   </script>
 </body>
 </html>
