@@ -371,8 +371,8 @@
       <!-- Glowing Cyan-to-Teal Accent Line -->
       <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
 
-      <!-- 2. THE GAME SELECTOR ROW (MASTER LIST: 4 CARDS) -->
-      <div id="gameSelectorRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" role="tablist" aria-label="Game Projects Selector">
+      <!-- 2. THE GAME SELECTOR ROW -->
+      <div id="gameSelectorRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5" role="tablist" aria-label="Game Projects Selector">
         
         <!-- Card 1: Banana Farm Chaos (Active by Default) -->
         <button type="button" role="tab" aria-selected="true" data-game-id="banana-farm-chaos"
@@ -392,6 +392,28 @@
                 <span class="status-dot w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_8px_#55DCE8] shrink-0"></span>
               </div>
               <span class="text-[11px] font-mono text-[#55DCE8] block mt-0.5">In Development / Flagship</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- 1,000,000 Copies Sold -->
+        <button type="button" role="tab" aria-selected="false" data-game-id="1000000-copies-sold"
+                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
+          <div class="space-y-2.5 w-full">
+            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
+              <img src="https://img.itch.zone/aW1nLzMzMTA2Mjg2LnBuZw==/508x254%23b/8qLGbU.png" alt="1,000,000 Copies Sold" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="absolute top-2 left-2 pointer-events-none">
+                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
+                  Shipped
+                </span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">1,000,000 Copies Sold</h3>
+                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
+              </div>
+              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
             </div>
           </div>
         </button>
@@ -1486,6 +1508,54 @@
           { system: "Optimization", details: "Object pooling and GPU instancing" }
         ],
         techStack: ["Unity", "C#", "UI Toolkit", "ScriptableObjects", "State Pattern", "Object Pooling", "NavMesh"]
+      },
+      {
+        id: "1000000-copies-sold",
+        title: "1,000,000 Copies Sold",
+        category: "First-Person Filipino Psychological Horror",
+        statusBadge: "Shipped on itch.io",
+        statusType: "shipped",
+        role: "Developer (HushGames24)",
+        thumbnail: "https://img.itch.zone/aW1nLzMzMTA2Mjg2LnBuZw==/508x254%23b/8qLGbU.png",
+        screenshot: "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDg0Mi5wbmc=/original/t%2FgJbz.png",
+        trailerUrl: "https://www.youtube.com/embed/BKrQ5utQBZs",
+        screenshots: [
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDg0Mi5wbmc=/original/t%2FgJbz.png",
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMjc2MC5wbmc=/original/5sRF3U.png",
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDg0MC5wbmc=/original/5yz%2FPo.png",
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDg0My5wbmc=/original/VIuazk.png",
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMDgzOS5wbmc=/original/lgTsdt.png",
+          "https://img.itch.zone/aW1hZ2UvNTQ5MDEzMS8zMzExMjQ3Mi5wbmc=/original/djCrZf.png"
+        ],
+        primaryAction: {
+          label: "Get Game on itch.io",
+          url: "https://hushgames24.itch.io/1000000-copies-sold",
+          icon: "itch"
+        },
+        secondaryAction: {
+          label: "Watch on YouTube",
+          url: "https://www.youtube.com/watch?v=BKrQ5utQBZs",
+          icon: "play"
+        },
+        footerCaption: "Windows Release · December 2026 · 20–30 Minutes",
+        overviewHeading: "Game Synopsis",
+        highlightsHeading: "Core Gameplay Features",
+        overviewText: "Your latest game sells a million copies. After the studio celebrates, you head home late at night and find a stranger outside your apartment. Over the next three days, familiar routines give way to increasingly unsettling encounters.",
+        keyHighlights: [
+          {
+            title: "PS1-Style Filipino Horror",
+            description: "Explore a low-poly Philippine neighborhood and meet characters who speak English and Bisaya."
+          },
+          {
+            title: "Three Days of Escalating Dread",
+            description: "Go to work, check your phone, cook dinner, and decide how to respond to unexpected knocks and encounters."
+          },
+          {
+            title: "Two Survival Endings",
+            description: "Find the main or secret survival ending in a 20–30 minute playthrough with checkpoints."
+          }
+        ],
+        techStack: ["Windows", "First-Person", "Psychological Horror", "PS1-Style", "English & Bisaya"]
       },
       {
         id: "sister-claires",
