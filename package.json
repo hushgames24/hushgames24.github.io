@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "build:local-css": "node scripts/build-local-css.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

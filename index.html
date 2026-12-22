@@ -11,230 +11,36 @@
   <meta property="og:type" content="website" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!-- Fonts: Inter & JetBrains Mono -->
+  <meta name="theme-color" content="#131720" />
+  <link rel="icon" type="image/webp" href="assets/hush-avatar.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
 
   <!-- Google model-viewer Web Component for 3D Assets -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            brand: {
-              bg: '#0C1820',              // Midnight navy canvas
-              surface: '#0e1f26',         // Translucent studio card surface
-              card: '#0e1f26',            // Dark translucent card panel
-              hover: '#132b35',           // Card hover state
-              border: '#18343A',          // Deep teal border
-              'border-subtle': '#132830',
-              cyan: '#55DCE8',            // Electric cyan primary interactive accent
-              amber: '#F1BC70',           // Warm amber environmental highlight
-              sage: '#9FD5B5',            // Soft sage greenery accent
-              light: '#E8F1F2',           // Off-white primary text
-              muted: '#8BA3A8',           // Muted cyan-slate secondary text
-              accent: '#55DCE8',          // Primary highlight
-              'accent-muted': 'rgba(85, 220, 232, 0.12)',
-            }
-          },
-          boxShadow: {
-            'cyan-glow': '0 0 25px rgba(85, 220, 232, 0.35)',
-            'cyan-glow-sm': '0 0 12px rgba(85, 220, 232, 0.25)',
-            'cyan-glow-lg': '0 0 45px rgba(85, 220, 232, 0.5)',
-            'amber-glow': '0 0 20px rgba(241, 188, 112, 0.3)',
-          }
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* Minimal Custom Scrollbar in Cozy Sci-Fi Palette */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0C1820;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #18343A;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #55DCE8;
-    }
-
-    pre, code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Selection Color */
-    ::selection {
-      background-color: #18343A;
-      color: #55DCE8;
-    }
-
-    .scrollbar-thin {
-      scrollbar-width: thin;
-      scrollbar-color: #18343A #0C1820;
-    }
-    .scrollbar-thin::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-
-    model-viewer {
-      display: block;
-      width: 100%;
-      height: 100%;
-      --poster-color: transparent;
-      background-color: #081015;
-      outline: none;
-    }
-
-    /* Single Fixed Full-Screen Cozy Sci-Fi Background Layer (Softly blurred for depth & readability) */
-    .scifi-fixed-bg {
-      position: fixed;
-      inset: -24px;
-      width: calc(100vw + 48px);
-      height: calc(100vh + 48px);
-      pointer-events: none;
-      z-index: -30;
-      overflow: hidden;
-      background-image: url('assets/cozy-scifi-background.png');
-      background-size: cover;
-      background-position: center 25%;
-      background-repeat: no-repeat;
-      filter: blur(8px) brightness(0.68);
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* Ambient dark overlay: ensures complete text legibility across the page */
-    .scifi-global-overlay {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: -20;
-      background: radial-gradient(ellipse at 50% 35%, rgba(12, 24, 32, 0.45) 0%, rgba(12, 24, 32, 0.8) 100%);
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* Card Panels: Solid, dark, and highly readable */
-    .glass-content {
-      background: rgba(14, 31, 38, 0.92);
-      border: 1px solid rgba(85, 220, 232, 0.2);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    }
-
-    .glass-panel {
-      background: rgba(14, 31, 38, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(85, 220, 232, 0.2);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    }
-
-    .glass-panel-elevated {
-      background: rgba(14, 31, 38, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(85, 220, 232, 0.35);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 25px rgba(85, 220, 232, 0.2);
-    }
-
-    /* Subtle ambient pulse animation for cyan badges & status indicators */
-    @keyframes cyanPulse {
-      0%, 100% {
-        box-shadow: 0 0 10px rgba(85, 220, 232, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 22px rgba(85, 220, 232, 0.65);
-      }
-    }
-
-    .pulse-cyan {
-      animation: cyanPulse 2.8s infinite ease-in-out;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pulse-cyan, .animate-pulse, .animate-spin {
-        animation: none !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/portfolio-utilities.css" />
+  <link rel="stylesheet" href="studio.css" />
 </head>
 
-<body class="bg-transparent text-[#8BA3A8] font-sans antialiased min-h-screen flex flex-col selection:bg-[#18343A] selection:text-[#55DCE8] relative">
-
-  <!-- Fixed Full-Screen Cozy Sci-Fi Studio Background (Stationary throughout entire site & completely sharp) -->
-  <div class="scifi-fixed-bg" aria-hidden="true"></div>
-
-  <!-- Minimal Edge Vignette (Non-intrusive) -->
-  <div class="scifi-global-overlay" aria-hidden="true"></div>
-
-  <!-- ================================================================= -->
-  <!-- NAVIGATION BAR                                                    -->
-  <!-- ================================================================= -->
-  <header class="sticky top-0 z-40 border-b border-[#18343A]/80 bg-[#0e1f26]/95 backdrop-blur-md transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.25)]">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Brand Name & Title -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-lg bg-[#11222C] border border-[#55DCE8]/60 flex items-center justify-center font-mono text-xs font-semibold text-[#55DCE8] shadow-[0_0_12px_rgba(85,220,232,0.3)] group-hover:border-[#55DCE8] group-hover:shadow-[0_0_18px_rgba(85,220,232,0.5)] transition-all">
-          HP
-        </span>
-        <div class="flex flex-col">
-          <span class="text-sm font-semibold text-[#E8F1F2] tracking-tight group-hover:text-white transition-colors">Harvey Jay Pilapil</span>
-          <span class="text-[11px] font-mono text-[#8BA3A8]">Unity &amp; Gameplay Programmer</span>
-        </div>
+<body id="top" class="font-sans antialiased">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/hush-avatar.webp" alt="" width="42" height="42" />
+        <span><strong>Harvey Jay Pilapil</strong><small>Unity &amp; Gameplay Programmer</small></span>
       </a>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#8BA3A8]">
-        <a href="#projects" class="hover:text-[#55DCE8] transition-colors">Projects</a>
-        <a href="#experience" class="hover:text-[#55DCE8] transition-colors">Experience</a>
-        <a href="#shaders" class="hover:text-[#55DCE8] transition-colors">Shaders</a>
-        <a href="#ai-workflows" class="hover:text-[#55DCE8] transition-colors">AI Workflows</a>
-        <a href="#models-3d" class="hover:text-[#55DCE8] transition-colors">3D Assets</a>
-        <a href="#skills" class="hover:text-[#55DCE8] transition-colors">Skills</a>
-        <a href="#contact" class="hover:text-[#55DCE8] transition-colors">Contact</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#shaders">Shaders</a>
+        <a href="#ai-workflows">AI Workflows</a>
+        <a href="#models-3d">3D Assets</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </nav>
-
-      <!-- Desktop External Direct Links & Status Indicator -->
-      <div class="hidden sm:flex items-center gap-3">
-        <!-- itch.io Direct Button -->
-        <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer" 
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#18343A] bg-[#11222C]/80 text-[#E8F1F2] hover:text-white hover:border-[#55DCE8]/60 hover:bg-[#132b35] hover:shadow-[0_0_12px_rgba(85,220,232,0.2)] transition-all">
-          <svg class="w-3.5 h-3.5 fill-current text-[#fa5c5c]" viewBox="0 0 24 24">
-            <path d="M2.5 4.5v1.2l2.3 2.3-2.3 2.3v9.2l4.6 2.3 4.6-2.3-2.3-2.3 2.3-2.3h4.6l2.3 2.3-2.3 2.3 4.6 2.3 4.6-2.3v-9.2l-2.3-2.3 2.3-2.3V4.5l-4.6 2.3-4.6-2.3-2.3 2.3-2.3-2.3-4.6 2.3-4.6-2.3zm6.9 7.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm5.2 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/>
-          </svg>
-          <span>itch.io</span>
-        </a>
-
-        <!-- Primary CTA Button: Vibrant Electric Cyan -->
-        <a href="#contact" 
-           class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#55DCE8] text-[#0C1820] hover:bg-[#7fe7f2] shadow-[0_0_20px_rgba(85,220,232,0.35)] active:scale-95 transition-all">
-          <span>Get in Touch</span>
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation"
-              class="md:hidden p-2 rounded-lg text-[#8BA3A8] hover:text-[#E8F1F2] hover:bg-[#11222C] border border-transparent hover:border-[#18343A]">
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false" class="menu-toggle">
         <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16m-7 6h7"/>
         </svg>
@@ -243,336 +49,205 @@
         </svg>
       </button>
     </div>
-
-    <!-- Mobile Drawer Menu -->
-    <div id="mobileMenu" class="hidden md:hidden border-b border-[#18343A] bg-[#0C1820]/95 backdrop-blur-xl px-5 py-4 space-y-3 text-xs font-medium">
-      <a href="#projects" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Selected Projects</a>
-      <a href="#experience" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Professional Experience</a>
-      <a href="#shaders" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Shader Showcase</a>
-      <a href="#ai-workflows" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">AI-Assisted Workflows</a>
-      <a href="#models-3d" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Interactive 3D Assets</a>
-      <a href="#skills" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Technical Skills</a>
-      <a href="#contact" class="block py-1 text-[#E8F1F2] hover:text-[#55DCE8]">Contact</a>
-      <div class="pt-3 border-t border-[#18343A] flex items-center gap-2">
-        <a href="https://hushgames24.itch.io/" target="_blank" class="px-3 py-1.5 rounded-lg border border-[#18343A] bg-[#11222C] text-[#E8F1F2] text-xs">itch.io</a>
-        <a href="#contact" class="px-3 py-1.5 rounded-lg bg-[#55DCE8] text-[#0C1820] font-semibold text-xs shadow-md">Get in Touch</a>
-      </div>
-    </div>
+    <nav id="mobileMenu" aria-label="Main navigation" class="mobile-nav hidden">
+      <a href="#projects">Selected Projects</a>
+      <a href="#experience">Professional Experience</a>
+      <a href="#shaders">Shader Showcase</a>
+      <a href="#ai-workflows">AI-Assisted Workflows</a>
+      <a href="#models-3d">Interactive 3D Assets</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+    </nav>
   </header>
 
-  <!-- ================================================================= -->
-  <!-- 1. TOP HERO SECTION (COZY SCI-FI DEVELOPER STUDIO BACKDROP)       -->
-  <!-- ================================================================= -->
-  <section id="hero" class="relative w-full overflow-hidden min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center justify-center">
-    
-    <!-- Centered Hero Stage Container -->
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center flex flex-col items-center justify-center space-y-6">
-      
-      <!-- Status Badge Capsule -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[rgba(85,220,232,0.3)] bg-[#0C1820]/80 text-xs text-[#55DCE8] font-mono backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-        <span class="w-2 h-2 rounded-full bg-[#55DCE8] animate-pulse shadow-[0_0_8px_#55DCE8]"></span>
-        <span>Available for Gameplay &amp; Systems Engineering</span>
-      </div>
-
-      <!-- Framed Name & Title with Sleek Cyan Corner Decorations (matching reference image) -->
-      <div class="relative px-8 py-4 sm:px-12 sm:py-5 inline-block">
-        <!-- Cyan Corner Decorations matching reference screenshot -->
-        <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#55DCE8] shadow-[0_0_8px_#55DCE8]"></span>
-        <span class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#55DCE8] shadow-[0_0_8px_#55DCE8]"></span>
-        <span class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#55DCE8] shadow-[0_0_8px_#55DCE8]"></span>
-        <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#55DCE8] shadow-[0_0_8px_#55DCE8]"></span>
-
-        <!-- Headline & Subtitle -->
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase">
-          <span class="text-[#E8F1F2]">Harvey Jay</span>
-          <span class="text-[#55DCE8] drop-shadow-[0_0_20px_rgba(85,220,232,0.5)]">Pilapil</span>
-        </h1>
-        <p class="text-base sm:text-xl text-[#E8F1F2]/90 font-medium tracking-wide mt-2">
-          Unity &amp; Gameplay Programmer
-        </p>
-      </div>
-
-      <!-- Editorial Narrative: Floating naturally, crisp & high-contrast -->
-      <p class="text-sm sm:text-base text-[#E8F1F2] max-w-xl mx-auto leading-relaxed font-normal">
-        Gameplay and systems programmer building immersive interactive experiences, responsive first-person mechanics, AI state machines, and performant C# architecture.
-      </p>
-
-      <!-- Quick-Action Social Pills: Floating naturally -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-        <!-- GitHub Pill -->
-        <a href="https://github.com/hushgames24" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(85,220,232,0.25)] bg-[#11222C]/80 text-xs font-medium text-[#E8F1F2] hover:text-white hover:border-[#55DCE8] hover:bg-[#132b35] hover:shadow-[0_0_15px_rgba(85,220,232,0.25)] transition-all group backdrop-blur-sm">
-          <svg class="w-3.5 h-3.5 fill-current text-[#8BA3A8] group-hover:text-[#55DCE8] transition-colors" viewBox="0 0 24 24">
+  <main>
+  <section id="hero" class="hero" aria-labelledby="intro-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="availability">Available for gameplay &amp; systems roles</p>
+        <h1 id="intro-title">Hey, I’m <span>Harvey.</span></h1>
+        <p class="hero-role">Unity &amp; Gameplay Programmer</p>
+        <p class="hero-description">I build responsive first-person mechanics, AI state machines, and interactive systems in C# for my indie games.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="hero-button primary">View My Work
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a href="#contact" class="hero-button">Get in Touch</a>
+        </div>
+        <div class="hero-links">
+          <a href="https://github.com/hushgames24" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="fill-current" viewBox="0 0 24 24">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          <span>GitHub</span>
-          <svg class="w-3 h-3 text-[#8BA3A8] group-hover:text-[#55DCE8] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </a>
-
-        <!-- itch.io Pill -->
-        <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(85,220,232,0.25)] bg-[#11222C]/80 text-xs font-medium text-[#E8F1F2] hover:text-white hover:border-[#55DCE8] hover:bg-[#132b35] hover:shadow-[0_0_15px_rgba(85,220,232,0.25)] transition-all group backdrop-blur-sm">
-          <svg class="w-3.5 h-3.5 fill-current text-[#fa5c5c]" viewBox="0 0 24 24">
+          </svg><span>GitHub</span></a>
+          <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="fill-current" viewBox="0 0 24 24">
             <path d="M2.5 4.5v1.2l2.3 2.3-2.3 2.3v9.2l4.6 2.3 4.6-2.3-2.3-2.3 2.3-2.3h4.6l2.3 2.3-2.3 2.3 4.6 2.3 4.6-2.3v-9.2l-2.3-2.3 2.3-2.3V4.5l-4.6 2.3-4.6-2.3-2.3 2.3-2.3-2.3-4.6 2.3-4.6-2.3zm6.9 7.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm5.2 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/>
-          </svg>
-          <span>itch.io</span>
-          <svg class="w-3 h-3 text-[#8BA3A8] group-hover:text-[#55DCE8] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </a>
-
-        <!-- LinkedIn Pill -->
-        <a href="https://www.linkedin.com/in/harvey-jay-pilapil-65703b33a/" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(85,220,232,0.25)] bg-[#11222C]/80 text-xs font-medium text-[#E8F1F2] hover:text-white hover:border-[#55DCE8] hover:bg-[#132b35] hover:shadow-[0_0_15px_rgba(85,220,232,0.25)] transition-all group backdrop-blur-sm">
-          <svg class="w-3.5 h-3.5 fill-current text-[#0a66c2]" viewBox="0 0 24 24">
+          </svg><span>itch.io</span></a>
+          <a href="https://www.linkedin.com/in/harvey-jay-pilapil-65703b33a/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="fill-current" viewBox="0 0 24 24">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 1 0 0-3.3 1.65 1.65 0 0 0 0 3.3m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-          </svg>
-          <span>LinkedIn</span>
-          <svg class="w-3 h-3 text-[#8BA3A8] group-hover:text-[#55DCE8] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </a>
-
-        <!-- 1-Click Copy Email Pill -->
-        <button id="copyEmailBtn" type="button" data-email="harveyjaypilapil24@gmail.com"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(85,220,232,0.25)] bg-[#11222C]/80 text-xs font-medium text-[#E8F1F2] hover:text-white hover:border-[#55DCE8] hover:bg-[#132b35] hover:shadow-[0_0_15px_rgba(85,220,232,0.25)] transition-all group cursor-pointer backdrop-blur-sm"
-           aria-label="Copy email address to clipboard">
-          <svg class="w-3.5 h-3.5 text-[#8BA3A8] group-hover:text-[#55DCE8] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-          </svg>
-          <span id="copyEmailText">harveyjaypilapil24@gmail.com</span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#11222C] text-[#8BA3A8] group-hover:text-[#55DCE8] border border-[#18343A] transition-colors">Copy</span>
-        </button>
+          </svg><span>LinkedIn</span></a>
+          <button id="copyEmailBtn" type="button" data-email="harveyjaypilapil24@gmail.com" aria-label="Copy email address" title="Copy email address">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Copy email</span>
+          </button>
+        </div>
       </div>
-
+      <figure class="hero-art">
+        <img class="hero-portrait" src="assets/hush-portrait.webp" width="1250" height="1250" fetchpriority="high" alt="Anime portrait of Harvey shushing, wearing headphones and a blue basketball jersey" />
+        <div class="ambient-dust" aria-hidden="true"><i></i><i></i><i></i></div>
+        <figcaption>HushGames24</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- MAIN CONTENT CONTAINER                                            -->
   <!-- ================================================================= -->
-  <main id="top" class="flex-1 max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-16 space-y-20 sm:space-y-24">
+  <div class="site-main">
 
     <!-- ================================================================= -->
     <!-- 2 & 3. MASTER-DETAIL SECTION (CARD SELECTOR + INSPECTION STAGE)   -->
     <!-- ================================================================= -->
-    <section id="projects" class="space-y-6 pt-2">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Interactive Game Index</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">Selected Works &amp; itch.io Releases</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Click any card to inspect media gallery &amp; gameplay features</span>
+    <section id="projects" class="space-y-6">
+      <div class="section-heading">
+        <h2>Selected Works</h2>
+        <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer">More on itch.io ↗</a>
       </div>
 
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
-
       <!-- 2. THE GAME SELECTOR ROW -->
-      <div id="gameSelectorRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5" role="tablist" aria-label="Game Projects Selector">
+      <div id="gameSelectorRow" role="tablist" aria-label="Game Projects Selector">
         
         <!-- Is That My Santa GF? (Active by Default) -->
-        <button type="button" role="tab" aria-selected="true" data-game-id="is-that-my-santa-gf"
-                class="game-card group relative text-left rounded-2xl border-2 border-[#55DCE8] bg-[#132b35]/95 backdrop-blur-md ring-1 ring-[#55DCE8]/40 p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.3),0_0_25px_rgba(85,220,232,0.3)]">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="https://img.itch.zone/aW1nLzM0MDkxMTEzLmpwZWc=/508x254%23b/94XtEs.jpeg" alt="Is That My Santa GF?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
-                  Shipped
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">Is That My Santa GF?</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_8px_#55DCE8] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
-            </div>
+        <button type="button" role="tab" aria-selected="true" data-game-id="is-that-my-santa-gf" id="tab-is-that-my-santa-gf" aria-controls="inspectionStage" tabindex="0" class="game-card">
+          <div class="game-artwork">
+            <img src="https://img.itch.zone/aW1nLzM0MDkxMTEzLmpwZWc=/508x254%23b/94XtEs.jpeg" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>Is That My Santa GF?</h3><p>Shipped on itch.io</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
         <!-- 1,000,000 Copies Sold -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="1000000-copies-sold"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="https://img.itch.zone/aW1nLzMzMTA2Mjg2LnBuZw==/508x254%23b/8qLGbU.png" alt="1,000,000 Copies Sold" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
-                  Shipped
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">1,000,000 Copies Sold</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
-            </div>
+        <button type="button" role="tab" aria-selected="false" data-game-id="1000000-copies-sold" id="tab-1000000-copies-sold" aria-controls="inspectionStage" tabindex="-1" class="game-card">
+          <div class="game-artwork">
+            <img src="https://img.itch.zone/aW1nLzMzMTA2Mjg2LnBuZw==/508x254%23b/8qLGbU.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>1,000,000 Copies Sold</h3><p>Shipped on itch.io</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
         <!-- Banana Farm Chaos -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="banana-farm-chaos"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="assets/bob.png" alt="Banana Farm Chaos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#55DCE8]/50 text-[#55DCE8] backdrop-blur-sm shadow-[0_0_8px_rgba(85,220,232,0.2)]">
-                  Flagship
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2] group-hover:text-white transition-colors">Banana Farm Chaos</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#55DCE8] block mt-0.5">In Development / Flagship</span>
-            </div>
+        <button type="button" role="tab" aria-selected="false" data-game-id="banana-farm-chaos" id="tab-banana-farm-chaos" aria-controls="inspectionStage" tabindex="-1" class="game-card">
+          <div class="game-artwork">
+            <img src="assets/bob.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>Banana Farm Chaos</h3><p class="in-development">In Development / Flagship</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
         <!-- Card 2: Sister Claire's Orphanage (Demo) -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="sister-claires"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="assets/sister-claires.png" alt="Sister Claire's Orphanage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='assets/sister-claires-screenshot.png'">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
-                  Demo
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">Sister Claire's (Demo)</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Collaborative Demo</span>
-            </div>
+        <button type="button" role="tab" aria-selected="false" data-game-id="sister-claires" id="tab-sister-claires" aria-controls="inspectionStage" tabindex="-1" class="game-card">
+          <div class="game-artwork">
+            <img src="assets/sister-claires.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>Sister Claire's (Demo)</h3><p>Collaborative Demo</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
         <!-- Card 3: Wrong Door -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="wrong-door"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="assets/wrong-door.png" alt="Wrong Door" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='assets/wrong-door-screenshot.png'">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
-                  Shipped
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">Wrong Door</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
-            </div>
+        <button type="button" role="tab" aria-selected="false" data-game-id="wrong-door" id="tab-wrong-door" aria-controls="inspectionStage" tabindex="-1" class="game-card">
+          <div class="game-artwork">
+            <img src="assets/wrong-door.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>Wrong Door</h3><p>Shipped on itch.io</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
         <!-- Card 4: Divorce Papers -->
-        <button type="button" role="tab" aria-selected="false" data-game-id="divorce-papers"
-                class="game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer">
-          <div class="space-y-2.5 w-full">
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#081015] border border-[#18343A]">
-              <img src="assets/divorce-papers.png" alt="Divorce Papers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='assets/divorce-papers-screenshot.png'">
-              <div class="absolute top-2 left-2 pointer-events-none">
-                <span class="status-badge px-2 py-0.5 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm">
-                  Shipped
-                </span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#E8F1F2]/90 group-hover:text-white transition-colors">Divorce Papers</h3>
-                <span class="status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0"></span>
-              </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8] block mt-0.5">Shipped on itch.io</span>
-            </div>
+        <button type="button" role="tab" aria-selected="false" data-game-id="divorce-papers" id="tab-divorce-papers" aria-controls="inspectionStage" tabindex="-1" class="game-card">
+          <div class="game-artwork">
+            <img src="assets/divorce-papers.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="game-meta">
+            <div><h3>Divorce Papers</h3><p>Shipped on itch.io</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
       </div>
 
       <!-- 3. THE INSPECTION STAGE BELOW (DETAIL VIEW) -->
-      <div id="inspectionStage" class="rounded-2xl border border-[rgba(85,220,232,0.25)] bg-[#0e1f26]/95 backdrop-blur-md overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+      <div id="inspectionStage" role="tabpanel" aria-labelledby="tab-is-that-my-santa-gf" tabindex="0" class="rounded-2xl border border-[#333c4c] bg-[#1e2532] overflow-hidden">
         <div id="detailContent" class="grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 opacity-100 transform translate-y-0">
           
           <!-- Left Column: Responsive Media Viewer & Gallery (7 cols) -->
-          <div class="lg:col-span-7 bg-[rgba(8,16,21,0.55)] border-b lg:border-b-0 lg:border-r border-[#18343A] flex flex-col justify-between p-4 sm:p-6 space-y-4">
+          <div class="lg:col-span-7 bg-[#191f2b] border-b lg:border-b-0 lg:border-r border-[#333c4c] flex flex-col justify-between p-4 sm:p-6 space-y-4">
             
             <!-- Top Controls Row: Badges on left, Media Type Switcher on right -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="detailBadgeRole" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8]">
+                <span id="detailBadgeRole" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc]">
                   Solo Developer (HushGames24)
                 </span>
-                <span id="detailBadgeStatus" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8]">
+                <span id="detailBadgeStatus" class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc]">
                   Shipped on itch.io
                 </span>
               </div>
 
               <!-- Media Type Switcher Toggle Pills -->
-              <div id="mediaTypeSwitcher" class="hidden flex items-center p-1 rounded-lg bg-[#11222C] border border-[#18343A] text-xs font-mono">
-                <button id="mediaTabTrailer" type="button" class="hidden px-3 py-1 rounded-md transition-all text-[#8BA3A8] hover:text-[#E8F1F2] cursor-pointer flex items-center gap-1.5">
+              <div id="mediaTypeSwitcher" class="hidden flex items-center p-1 rounded-lg bg-[#242c3b] border border-[#333c4c] text-xs font-mono">
+                <button id="mediaTabTrailer" type="button" class="hidden px-3 py-1 rounded-md transition-all text-[#b5bdcc] hover:text-[#e8ebf2] cursor-pointer flex items-center gap-1.5">
                   <span>▶ Trailer</span>
                 </button>
-                <button id="mediaTabScreenshots" type="button" class="px-3 py-1 rounded-md bg-[#132b35] text-[#55DCE8] border border-[#55DCE8]/40 shadow-sm font-medium transition-all cursor-pointer flex items-center gap-1.5">
+                <button id="mediaTabScreenshots" type="button" class="px-3 py-1 rounded-md bg-[#2b384d] text-[#a7bde0] border border-[#a7bde0]/40 font-medium transition-all cursor-pointer flex items-center gap-1.5">
                   <span>📷 Screenshots (<span id="screenshotsCount">7</span>)</span>
                 </button>
               </div>
             </div>
 
             <!-- Primary 16:9 Media Container -->
-            <div id="mediaDisplayContainer" class="relative w-full aspect-video rounded-xl border border-[#18343A] bg-[#050B0E] overflow-hidden flex items-center justify-center">
+            <div id="mediaDisplayContainer" class="relative w-full aspect-video rounded-xl border border-[#333c4c] bg-[#10141c] overflow-hidden flex items-center justify-center">
               
               <!-- 1. Video Iframe View -->
               <div id="videoView" class="hidden w-full h-full">
-                <iframe id="trailerIframe" src="" title="Game Trailer" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe id="trailerIframe" loading="lazy" title="Game Trailer" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
               </div>
 
               <!-- 2. Screenshot Gallery Main Display -->
               <div id="screenshotView" class="w-full h-full relative group flex items-center justify-center bg-black">
-                <img id="detailMainScreenshot" src="https://img.itch.zone/aW1hZ2UvNTY0MjQwNC8zNDMwMzEwOC5wbmc=/original/%2Fn7dvd.png" alt="Gameplay screenshot preview" class="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300">
+                <img id="detailMainScreenshot" src="https://img.itch.zone/aW1hZ2UvNTY0MjQwNC8zNDMwMzEwOC5wbmc=/original/%2Fn7dvd.png" alt="Gameplay screenshot preview" loading="lazy" class="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300">
                 <div class="absolute bottom-3 right-3 pointer-events-none">
-                  <span id="screenshotCounterBadge" class="px-2.5 py-1 text-[10px] font-mono rounded bg-[#0C1820]/90 border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm shadow-md">
+                  <span id="screenshotCounterBadge" class="px-2.5 py-1 text-[10px] font-mono rounded bg-[#131720]/90 border border-[#333c4c] text-[#b5bdcc]">
                     1 / 7
                   </span>
                 </div>
               </div>
 
               <!-- 3. Banana Farm Chaos Atmospheric Fallback View -->
-              <div id="devPlaceholderView" class="hidden w-full h-full relative flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-[#11222C]/70 to-[#081015]/90 overflow-hidden">
-                <img src="assets/bananafarm (3).png" alt="Banana Farm Chaos" class="absolute inset-0 w-full h-full object-cover opacity-15 filter blur-sm pointer-events-none">
+              <div id="devPlaceholderView" class="hidden w-full h-full relative flex flex-col items-center justify-center text-center p-6 bg-[#171d29] overflow-hidden">
+                <img src="assets/bananafarm (3).png" loading="lazy" alt="Banana Farm Chaos" class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none">
                 <div class="relative z-10 space-y-3 max-w-sm">
-                  <div class="w-12 h-12 mx-auto rounded-xl bg-[#11222C] border border-[#55DCE8]/40 flex items-center justify-center text-[#55DCE8] shadow-[0_0_15px_rgba(85,220,232,0.25)]">
-                    <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div class="w-12 h-12 mx-auto rounded-xl bg-[#242c3b] border border-[#a7bde0]/40 flex items-center justify-center text-[#a7bde0]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                     </svg>
                   </div>
                   <div class="space-y-1">
-                    <h4 class="text-sm sm:text-base font-bold text-[#E8F1F2] tracking-tight">
+                    <h4 class="text-sm sm:text-base font-bold text-[#e8ebf2] tracking-tight">
                       Asset Showcase In Progress
                     </h4>
-                    <p class="text-xs text-[#55DCE8] font-mono">
+                    <p class="text-xs text-[#a7bde0] font-mono">
                       Playable Vertical Slice Under Active Development
                     </p>
                   </div>
-                  <p class="text-[11px] text-[#8BA3A8] leading-relaxed">
+                  <p class="text-[11px] text-[#b5bdcc] leading-relaxed">
                     Trailers, devlogs, and production screen captures will be published upon release of Milestone 2. Inspect the core gameplay systems and project breakdown on the right.
                   </p>
                 </div>
@@ -588,8 +263,8 @@
             </div>
 
             <!-- Media Bar Sub-footer with Caption -->
-            <div class="pt-2 border-t border-[#18343A] flex items-center justify-between text-xs font-mono">
-              <span id="detailFooterCaption" class="text-[#8BA3A8]">Windows Release · December 2026 · 7, 14, or 21 Nights</span>
+            <div class="pt-2 border-t border-[#333c4c] flex items-center justify-between text-xs font-mono">
+              <span id="detailFooterCaption" class="text-[#b5bdcc]">Windows Release · December 2026 · 7, 14, or 21 Nights</span>
             </div>
 
           </div>
@@ -601,25 +276,25 @@
               
               <!-- Header & Role -->
               <div>
-                <span id="detailCategory" class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">
+                <span id="detailCategory" class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold block">
                   First-Person Filipino Christmas Horror
                 </span>
-                <h3 id="detailTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#E8F1F2] mt-1">
+                <h3 id="detailTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#e8ebf2] mt-1">
                   Is That My Santa GF?
                 </h3>
-                <p id="detailRole" class="text-xs font-mono text-[#8BA3A8] mt-1">
+                <p id="detailRole" class="text-xs font-mono text-[#b5bdcc] mt-1">
                   Role: Solo Developer (HushGames24)
                 </p>
               </div>
 
               <!-- Project Narrative & Features Presentation -->
-              <div id="detailNarrativeContainer" class="space-y-3 pt-1 text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
+              <div id="detailNarrativeContainer" class="space-y-3 pt-1 text-xs sm:text-sm text-[#e8ebf2] leading-relaxed font-normal">
                 <p>Explore a two-story Filipino home in the days leading up to Christmas. Memorize how each room looks and how your girlfriend usually behaves, then decide each night whether to sleep together or alone.</p>
               </div>
 
               <!-- Engine & Language Tech Tags -->
               <div class="pt-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold mb-2">Technologies &amp; Tags</h4>
+                <h4 class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold mb-2">Technologies &amp; Tags</h4>
                 <div id="detailTags" class="flex flex-wrap gap-1.5">
                   <!-- Badges injected via JavaScript -->
                 </div>
@@ -628,7 +303,7 @@
             </div>
 
             <!-- Right Column Direct Action Button -->
-            <div id="detailRightActionContainer" class="pt-4 border-t border-[#18343A]">
+            <div id="detailRightActionContainer" class="pt-4 border-t border-[#333c4c]">
               <!-- Direct Action Button injected via JavaScript -->
             </div>
 
@@ -644,34 +319,26 @@
     <!-- PROFESSIONAL EXPERIENCE                                           -->
     <!-- ================================================================= -->
     <section id="experience" class="space-y-6 pt-6">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Industry Experience</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">Professional Experience</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Commercial Game Studio Internship</span>
+      <div class="section-heading">
+        <h2>Professional Experience</h2>
+        <p>Commercial Game Studio Internship</p>
       </div>
 
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
-
-      <div class="rounded-2xl border border-[rgba(85,220,232,0.22)] bg-[#0e1f26]/95 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-[#18343A]">
+      <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-[#333c4c]">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
-              <h3 class="text-lg sm:text-xl font-bold text-[#E8F1F2]">Game Development Intern</h3>
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#11222C] border border-[#55DCE8]/40 text-[#55DCE8] font-medium shadow-[0_0_10px_rgba(85,220,232,0.15)]">
+              <h3 class="text-lg sm:text-xl font-bold text-[#e8ebf2]">Game Development Intern</h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#242c3b] border border-[#a7bde0]/40 text-[#a7bde0] font-medium">
                 Rak Son OPC
               </span>
             </div>
-            <p class="text-xs font-mono text-[#8BA3A8]">
-              Project: <strong class="text-[#E8F1F2]">Astrochibbi</strong> &bull; Engine: <span class="text-[#55DCE8]">Unity</span>
+            <p class="text-xs font-mono text-[#b5bdcc]">
+              Project: <strong class="text-[#e8ebf2]">Astrochibbi</strong> &bull; Engine: <span class="text-[#a7bde0]">Unity</span>
             </p>
           </div>
-          <div class="flex items-center gap-2 text-xs font-mono text-[#F1BC70] shrink-0">
-            <svg class="w-4 h-4 text-[#F1BC70]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="flex items-center gap-2 text-xs font-mono text-[#d9ad82] shrink-0">
+            <svg class="w-4 h-4 text-[#d9ad82]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
             <span>September 2025 &ndash; November 2025</span>
@@ -679,19 +346,19 @@
         </div>
 
         <!-- Description & Work Contributions -->
-        <div class="space-y-4 text-xs sm:text-sm text-[#E8F1F2] leading-relaxed">
+        <div class="space-y-4 text-xs sm:text-sm text-[#e8ebf2] leading-relaxed">
           <p>
             Contributed to gameplay programming and enemy combat mechanics on an active commercial Unity title under the mentorship of senior game developers. Worked directly within the studio's existing codebase to design, balance, and implement core enemy archetypes, projectile patterns, and multi-phase boss encounters.
           </p>
 
           <div class="space-y-3 pt-2">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold">Key Technical Contributions</h4>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold">Key Technical Contributions</h4>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
               <!-- Item 1: Enemy AI Archetypes -->
-              <div class="p-4 rounded-xl bg-[#11222C]/90 border border-[#18343A] space-y-1.5 hover:border-[#55DCE8]/40 transition-colors">
-                <div class="flex items-center gap-2 text-[#E8F1F2] font-semibold text-xs sm:text-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
+              <div class="p-4 rounded-xl bg-[#242c3b]/90 border border-[#333c4c] space-y-1.5 hover:border-[#a7bde0]/40 transition-colors">
+                <div class="flex items-center gap-2 text-[#e8ebf2] font-semibold text-xs sm:text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
                   <span>Enemy AI &amp; Attack Behaviors</span>
                 </div>
                 <p class="text-xs sm:text-[13px] text-[#BACFD4] leading-relaxed">
@@ -700,9 +367,9 @@
               </div>
 
               <!-- Item 2: Boss Attack Phases -->
-              <div class="p-4 rounded-xl bg-[#11222C]/90 border border-[#18343A] space-y-1.5 hover:border-[#55DCE8]/40 transition-colors">
-                <div class="flex items-center gap-2 text-[#E8F1F2] font-semibold text-xs sm:text-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
+              <div class="p-4 rounded-xl bg-[#242c3b]/90 border border-[#333c4c] space-y-1.5 hover:border-[#a7bde0]/40 transition-colors">
+                <div class="flex items-center gap-2 text-[#e8ebf2] font-semibold text-xs sm:text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
                   <span>Boss Fight Phase Transitions</span>
                 </div>
                 <p class="text-xs sm:text-[13px] text-[#BACFD4] leading-relaxed">
@@ -711,9 +378,9 @@
               </div>
 
               <!-- Item 3: Projectile Patterns -->
-              <div class="p-4 rounded-xl bg-[#11222C]/90 border border-[#18343A] space-y-1.5 hover:border-[#55DCE8]/40 transition-colors">
-                <div class="flex items-center gap-2 text-[#E8F1F2] font-semibold text-xs sm:text-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
+              <div class="p-4 rounded-xl bg-[#242c3b]/90 border border-[#333c4c] space-y-1.5 hover:border-[#a7bde0]/40 transition-colors">
+                <div class="flex items-center gap-2 text-[#e8ebf2] font-semibold text-xs sm:text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
                   <span>Projectile Patterns &amp; Spread Mathematics</span>
                 </div>
                 <p class="text-xs sm:text-[13px] text-[#BACFD4] leading-relaxed">
@@ -722,9 +389,9 @@
               </div>
 
               <!-- Item 4: Team Codebase Integration -->
-              <div class="p-4 rounded-xl bg-[#11222C]/90 border border-[#18343A] space-y-1.5 hover:border-[#55DCE8]/40 transition-colors">
-                <div class="flex items-center gap-2 text-[#E8F1F2] font-semibold text-xs sm:text-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
+              <div class="p-4 rounded-xl bg-[#242c3b]/90 border border-[#333c4c] space-y-1.5 hover:border-[#a7bde0]/40 transition-colors">
+                <div class="flex items-center gap-2 text-[#e8ebf2] font-semibold text-xs sm:text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
                   <span>Team Codebase &amp; Collaborative Git</span>
                 </div>
                 <p class="text-xs sm:text-[13px] text-[#BACFD4] leading-relaxed">
@@ -737,13 +404,13 @@
 
         <!-- Tags -->
         <div class="pt-2 flex flex-wrap gap-1.5">
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Unity</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">C#</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Enemy AI</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Boss Phases</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Combat Systems</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Projectile Math</span>
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Collaborative Git</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Unity</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">C#</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Enemy AI</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Boss Phases</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Combat Systems</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Projectile Math</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Collaborative Git</span>
         </div>
       </div>
 
@@ -753,41 +420,33 @@
     <!-- HLSL SHADER SHOWCASE                                              -->
     <!-- ================================================================= -->
     <section id="shaders" class="space-y-6 pt-6">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Graphics &amp; Shaders</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">HLSL Shader Showcase</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Unity Custom Shaders &amp; Materials</span>
+      <div class="section-heading">
+        <h2>HLSL Shader Showcase</h2>
+        <p>Unity Custom Shaders &amp; Materials</p>
       </div>
 
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
-
       <!-- Showcase Stage Card -->
-      <div class="rounded-2xl border border-[rgba(85,220,232,0.22)] bg-[#0e1f26]/95 backdrop-blur-md overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
+      <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12">
           
           <!-- Left Column: Responsive Video Player (8 cols) -->
-          <div class="lg:col-span-8 bg-[rgba(8,16,21,0.55)] border-b lg:border-b-0 lg:border-r border-[#18343A] p-4 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="lg:col-span-8 bg-[#191f2b] border-b lg:border-b-0 lg:border-r border-[#333c4c] p-4 sm:p-6 flex flex-col justify-between space-y-4">
             
             <!-- Top Controls/Status Bar -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8]">
+                <span class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc]">
                   Custom Materials
                 </span>
-                <span class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#18343A]/90 border border-[#55DCE8]/40 text-[#55DCE8] shadow-[0_0_10px_rgba(85,220,232,0.15)]">
+                <span class="px-2.5 py-1 text-[11px] font-mono rounded bg-[#333c4c]/90 border border-[#a7bde0]/40 text-[#a7bde0]">
                   HLSL Shaders
                 </span>
               </div>
-              <span class="text-xs font-mono text-[#8BA3A8] hidden sm:inline-block">Real-time Visual Effects</span>
+              <span class="text-xs font-mono text-[#b5bdcc] hidden sm:inline-block">Real-time Visual Effects</span>
             </div>
 
             <!-- Responsive 16:9 Video Container -->
-            <div class="relative w-full aspect-video rounded-xl border border-[#18343A] bg-black overflow-hidden flex items-center justify-center">
+            <div class="relative w-full aspect-video rounded-xl border border-[#333c4c] bg-black overflow-hidden flex items-center justify-center">
               <video controls preload="metadata" playsinline poster="assets/Video/shaders-poster.jpg" class="w-full h-full object-contain">
                 <source src="assets/Video/ShadersShowcase.mp4" type="video/mp4">
                 Your browser does not support the video tag.
@@ -795,9 +454,9 @@
             </div>
 
             <!-- Media Bar Sub-footer -->
-            <div class="pt-2 border-t border-[#18343A] flex items-center justify-between text-xs font-mono text-[#8BA3A8]">
+            <div class="pt-2 border-t border-[#333c4c] flex items-center justify-between text-xs font-mono text-[#b5bdcc]">
               <span>Local Video Showcase</span>
-              <span class="text-[#55DCE8]">Unity &bull; HLSL</span>
+              <span class="text-[#a7bde0]">Unity &bull; HLSL</span>
             </div>
 
           </div>
@@ -807,40 +466,40 @@
             
             <div class="space-y-4">
               <div>
-                <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">
+                <span class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold block">
                   Technical Art &amp; Rendering
                 </span>
-                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2] mt-1">
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#e8ebf2] mt-1">
                   HLSL Shader Showcase
                 </h3>
-                <p class="text-xs font-mono text-[#8BA3A8] mt-1">
+                <p class="text-xs font-mono text-[#b5bdcc] mt-1">
                   Environment: Unity
                 </p>
               </div>
 
               <!-- Concise & Accurate Description -->
-              <div class="space-y-3 pt-1 text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
+              <div class="space-y-3 pt-1 text-xs sm:text-sm text-[#e8ebf2] leading-relaxed font-normal">
                 <p>
                   A collection of custom HLSL shader effects demonstrated in Unity using simple cube meshes to highlight each material's visual behavior without mesh distractions. The showcase explores real-time shader programming, procedural mathematics, and rendering techniques.
                 </p>
-                <div class="space-y-2 pt-1 text-xs text-[#8BA3A8]">
-                  <p class="text-[#E8F1F2] font-medium">Techniques &amp; Mechanics Explored:</p>
+                <div class="space-y-2 pt-1 text-xs text-[#b5bdcc]">
+                  <p class="text-[#e8ebf2] font-medium">Techniques &amp; Mechanics Explored:</p>
                   <ul class="space-y-1.5">
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-mono">Procedural Noise &amp; Distortion:</strong> Dynamic mathematical noise and fractional functions for animated surfaces.</span>
+                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#a7bde0] shrink-0"></span>
+                      <span><strong class="text-[#e8ebf2] font-mono">Procedural Noise &amp; Distortion:</strong> Dynamic mathematical noise and fractional functions for animated surfaces.</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-mono">Vertex Displacement:</strong> Mathematical wave manipulation directly calculated in vertex shader passes.</span>
+                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#a7bde0] shrink-0"></span>
+                      <span><strong class="text-[#e8ebf2] font-mono">Vertex Displacement:</strong> Mathematical wave manipulation directly calculated in vertex shader passes.</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-mono">UV Transformations:</strong> Panning coordinates, rotation matrices, and animated texture distortion.</span>
+                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#a7bde0] shrink-0"></span>
+                      <span><strong class="text-[#e8ebf2] font-mono">UV Transformations:</strong> Panning coordinates, rotation matrices, and animated texture distortion.</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                      <span><strong class="text-[#E8F1F2] font-mono">Lighting &amp; Rim Emission:</strong> Dot-product Fresnel calculations and stylized border emission for depth.</span>
+                      <span class="mt-1.5 w-1 h-1 rounded-full bg-[#a7bde0] shrink-0"></span>
+                      <span><strong class="text-[#e8ebf2] font-mono">Lighting &amp; Rim Emission:</strong> Dot-product Fresnel calculations and stylized border emission for depth.</span>
                     </li>
                   </ul>
                 </div>
@@ -848,22 +507,22 @@
 
               <!-- Technology Badges -->
               <div class="pt-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold mb-2">Technologies &amp; Topics</h4>
+                <h4 class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold mb-2">Technologies &amp; Topics</h4>
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Unity</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">HLSL</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Vertex Shaders</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Fragment Shaders</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Procedural Math</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Custom Materials</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Unity</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">HLSL</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Vertex Shaders</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Fragment Shaders</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Procedural Math</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Custom Materials</span>
                 </div>
               </div>
             </div>
 
             <!-- Bottom Note -->
-            <div class="pt-4 border-t border-[#18343A] flex items-center justify-between text-xs font-mono text-[#8BA3A8]">
+            <div class="pt-4 border-t border-[#333c4c] flex items-center justify-between text-xs font-mono text-[#b5bdcc]">
               <span>Unity Shader Showcase</span>
-              <span class="text-[#55DCE8]">Cube Demonstrations</span>
+              <span class="text-[#a7bde0]">Cube Demonstrations</span>
             </div>
 
           </div>
@@ -877,98 +536,90 @@
     <!-- AI-ASSISTED DEVELOPMENT & WORKFLOWS                               -->
     <!-- ================================================================= -->
     <section id="ai-workflows" class="space-y-6 pt-6">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Modern Production Pipeline</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">AI-Assisted Development &amp; Workflows</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Autonomous Coding Agents &bull; 3D Modeling</span>
+      <div class="section-heading">
+        <h2>AI-Assisted Development &amp; Workflows</h2>
+        <p>Autonomous Coding Agents &bull; 3D Modeling</p>
       </div>
-
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
 
       <!-- Two Workflow Cards: Workflow A & Workflow B -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <!-- Workflow A: Unity Development with Antigravity -->
-        <div class="rounded-2xl border border-[rgba(85,220,232,0.22)] bg-[#0e1f26]/95 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:border-[#55DCE8]/40 transition-all">
+        <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#a7bde0]/40 transition-all">
           <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+            <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
               <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8]"></span>
-                <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold">Workflow A</span>
+                <span class="w-2 h-2 rounded-full bg-[#a7bde0]"></span>
+                <span class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold">Workflow A</span>
               </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8]">Gameplay &amp; Systems</span>
+              <span class="text-[11px] font-mono text-[#b5bdcc]">Gameplay &amp; Systems</span>
             </div>
 
             <div>
-              <h3 class="text-xl font-bold text-[#E8F1F2]">AI-Assisted Unity Development</h3>
-              <p class="text-xs font-mono text-[#8BA3A8] mt-1">Tools: Google Antigravity Pro (Desktop + CLI)</p>
+              <h3 class="text-xl font-bold text-[#e8ebf2]">AI-Assisted Unity Development</h3>
+              <p class="text-xs font-mono text-[#b5bdcc] mt-1">Tools: Google Antigravity Pro (Desktop + CLI)</p>
             </div>
 
-            <p class="text-sm text-[#E8F1F2] leading-relaxed">
+            <p class="text-sm text-[#e8ebf2] leading-relaxed">
               I use AI coding agents to build gameplay systems, debug issues, and iterate on Unity projects.
             </p>
           </div>
 
           <!-- Compact Tags -->
-          <div class="pt-4 border-t border-[#18343A] flex items-center justify-between">
+          <div class="pt-4 border-t border-[#333c4c] flex items-center justify-between">
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Architecture</span>
-              <span class="text-[#18343A] font-mono">&bull;</span>
-              <span class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Implementation</span>
-              <span class="text-[#18343A] font-mono">&bull;</span>
-              <span class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Testing</span>
-              <span class="text-[#18343A] font-mono">&bull;</span>
-              <span class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Debugging</span>
+              <span class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Architecture</span>
+              <span class="text-[#333c4c] font-mono">&bull;</span>
+              <span class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Implementation</span>
+              <span class="text-[#333c4c] font-mono">&bull;</span>
+              <span class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Testing</span>
+              <span class="text-[#333c4c] font-mono">&bull;</span>
+              <span class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Debugging</span>
             </div>
           </div>
         </div>
 
         <!-- Workflow B: 3D Asset Creation with Gemini, ChatGPT & Blender -->
-        <div class="rounded-2xl border border-[rgba(85,220,232,0.22)] bg-[#0e1f26]/95 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:border-[#55DCE8]/40 transition-all">
+        <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#a7bde0]/40 transition-all">
           <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+            <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
               <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-[#F1BC70] shadow-[0_0_6px_#F1BC70]"></span>
-                <span class="text-xs font-mono uppercase tracking-wider text-[#F1BC70] font-semibold">Workflow B</span>
+                <span class="w-2 h-2 rounded-full bg-[#d9ad82]"></span>
+                <span class="text-xs font-mono uppercase tracking-wider text-[#d9ad82] font-semibold">Workflow B</span>
               </div>
-              <span class="text-[11px] font-mono text-[#8BA3A8]">Stylized 3D Assets</span>
+              <span class="text-[11px] font-mono text-[#b5bdcc]">Stylized 3D Assets</span>
             </div>
 
             <div>
-              <h3 class="text-xl font-bold text-[#E8F1F2]">AI-Assisted 3D Asset Creation</h3>
-              <p class="text-xs font-mono text-[#8BA3A8] mt-1">Tools: Gemini &bull; ChatGPT Plus &bull; Blender</p>
+              <h3 class="text-xl font-bold text-[#e8ebf2]">AI-Assisted 3D Asset Creation</h3>
+              <p class="text-xs font-mono text-[#b5bdcc] mt-1">Tools: Gemini &bull; ChatGPT Plus &bull; Blender</p>
             </div>
 
-            <p class="text-sm text-[#E8F1F2] leading-relaxed">
+            <p class="text-sm text-[#e8ebf2] leading-relaxed">
               I turn AI-generated reference images into stylized 3D models using an AI-assisted Blender workflow.
             </p>
 
             <!-- Authentic Blender Collection Screenshot (Clickable link to #models-3d) -->
             <a href="#models-3d" 
-               class="block relative w-full aspect-video rounded-xl border border-[#18343A] bg-black overflow-hidden focus:outline-none focus:ring-1 focus:ring-[#55DCE8]/50 group" 
+               class="block relative w-full aspect-video rounded-xl border border-[#333c4c] bg-black overflow-hidden focus:outline-none focus:ring-1 focus:ring-[#a7bde0]/50 group"
                title="Explore 3D Models in the interactive showcase">
               <img src="assets/blender-vehicles-showcase.jpg" alt="Blender Filipino Vehicle Collection Overview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-[#0C1820]/90 backdrop-blur-sm border border-[#18343A] text-[10px] font-mono text-[#E8F1F2]">
+              <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-[#131720]/90 border border-[#333c4c] text-[10px] font-mono text-[#e8ebf2]">
                 Actual Blender Vehicle Collection Render
               </div>
             </a>
           </div>
 
           <!-- Compact Tags & CTA Navigation -->
-          <div class="pt-4 border-t border-[#18343A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="pt-4 border-t border-[#333c4c] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Jeepneys</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Multicabs</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Hatchbacks</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Scooters</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Jeepneys</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Multicabs</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Hatchbacks</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Scooters</span>
             </div>
             <a href="#models-3d" 
-               class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#55DCE8] hover:text-[#7fe7f2] transition-colors group focus:outline-none focus:ring-1 focus:ring-[#55DCE8]/50 rounded px-1 -mx-1 py-0.5 self-start sm:self-auto">
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#a7bde0] hover:text-[#c1d2ed] transition-colors group focus:outline-none focus:ring-1 focus:ring-[#a7bde0]/50 rounded px-1 -mx-1 py-0.5 self-start sm:self-auto">
               <span>Explore 3D Models</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -984,83 +635,69 @@
     <!-- INTERACTIVE 3D ASSET SHOWCASE                                     -->
     <!-- ================================================================= -->
     <section id="models-3d" class="space-y-6 pt-6">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Real-Time Web 3D</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">Interactive 3D Asset Showcase</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Interactive WebGL &bull; Orbit, Pan &amp; Zoom</span>
+      <div class="section-heading">
+        <h2>Interactive 3D Asset Showcase</h2>
+        <p>Interactive WebGL &bull; Orbit, Pan &amp; Zoom</p>
       </div>
 
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
-
-      <div class="rounded-2xl border border-[rgba(85,220,232,0.25)] bg-[#0e1f26]/95 backdrop-blur-md overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+      <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
 
           <!-- Left Column: Interactive 3D Viewer (8 cols) -->
-          <div class="lg:col-span-8 p-4 sm:p-6 flex flex-col space-y-4 border-b lg:border-b-0 lg:border-r border-[#18343A] bg-[rgba(8,16,21,0.55)]">
+          <div class="lg:col-span-8 p-4 sm:p-6 flex flex-col space-y-4 border-b lg:border-b-0 lg:border-r border-[#333c4c] bg-[#191f2b]">
             
             <!-- Viewer Top Controls Bar -->
             <div class="flex items-center justify-between text-xs font-mono">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] animate-pulse"></span>
-                <span id="activeModelTag" class="text-[#E8F1F2] font-medium">Jeepney &bull; Blue</span>
+                <span class="w-2 h-2 rounded-full bg-[#a7bde0]"></span>
+                <span id="activeModelTag" class="text-[#e8ebf2] font-medium">Jeepney &bull; Blue</span>
               </div>
               <div class="flex items-center gap-2">
-                <button id="toggleAutoRotateBtn" class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8] hover:text-[#E8F1F2] hover:border-[#55DCE8]/50 transition-colors">
+                <button id="toggleAutoRotateBtn" class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc] hover:text-[#e8ebf2] hover:border-[#a7bde0]/50 transition-colors">
                   Auto-Rotate: On
                 </button>
-                <button id="resetCameraBtn" class="px-2.5 py-1 rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8] hover:text-[#E8F1F2] hover:border-[#55DCE8]/50 transition-colors">
+                <button id="resetCameraBtn" class="px-2.5 py-1 rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc] hover:text-[#e8ebf2] hover:border-[#a7bde0]/50 transition-colors">
                   Reset Camera
                 </button>
               </div>
             </div>
 
             <!-- 3D Canvas Box with Sci-Fi Corner Accents -->
-            <div class="relative w-full aspect-video min-h-[320px] sm:min-h-[400px] rounded-xl border border-[#18343A] bg-[#081015] overflow-hidden flex items-center justify-center">
+            <div class="relative w-full aspect-video min-h-[320px] sm:min-h-[400px] rounded-xl border border-[#333c4c] bg-[#171d29] overflow-hidden flex items-center justify-center">
               <!-- Holographic Corner Accents -->
-              <span class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#55DCE8]/60 pointer-events-none z-10"></span>
-              <span class="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#55DCE8]/60 pointer-events-none z-10"></span>
-              <span class="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-[#55DCE8]/60 pointer-events-none z-10"></span>
-              <span class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-[#55DCE8]/60 pointer-events-none z-10"></span>
-
               <model-viewer id="vehicleViewer"
                 src="assets/models/jeepney-blue.glb"
                 alt="3D Interactive Filipino Vehicle Model"
                 camera-controls
-                auto-rotate
                 rotation-per-second="20deg"
                 shadow-intensity="1.2"
                 shadow-softness="0.8"
                 exposure="1"
                 environment-image="neutral"
                 interaction-prompt="none"
-                loading="eager"
+                loading="lazy"
                 touch-action="pan-y"
                 class="w-full h-full block cursor-grab active:cursor-grabbing">
               </model-viewer>
 
               <!-- Loading / Poster State -->
-              <div id="viewerLoadingState" class="absolute inset-0 bg-[#081015] flex flex-col items-center justify-center gap-2 transition-opacity duration-300 pointer-events-none z-10">
-                <div class="w-7 h-7 border-2 border-[#55DCE8] border-t-transparent rounded-full animate-spin"></div>
-                <span class="text-xs font-mono text-[#8BA3A8]">Loading 3D asset...</span>
+              <div id="viewerLoadingState" class="absolute inset-0 bg-[#171d29] flex flex-col items-center justify-center gap-2 transition-opacity duration-300 pointer-events-none z-10">
+                <div class="w-7 h-7 border-2 border-[#a7bde0] border-t-transparent rounded-full animate-spin"></div>
+                <span class="text-xs font-mono text-[#b5bdcc]">Loading 3D asset...</span>
               </div>
               
               <!-- Error State (hidden by default) -->
-              <div id="viewerErrorState" class="hidden absolute inset-0 bg-[#081015]/95 flex flex-col items-center justify-center p-6 text-center gap-2 z-20">
-                <svg class="w-8 h-8 text-[#F1BC70]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div id="viewerErrorState" class="hidden absolute inset-0 bg-[#171d29]/95 flex flex-col items-center justify-center p-6 text-center gap-2 z-20">
+                <svg class="w-8 h-8 text-[#d9ad82]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                 </svg>
-                <p class="text-xs font-semibold text-[#E8F1F2]">Unable to load 3D model</p>
-                <p id="viewerErrorMessage" class="text-[11px] font-mono text-[#8BA3A8]">File not found or WebGL context unavailable</p>
+                <p class="text-xs font-semibold text-[#e8ebf2]">Unable to load 3D model</p>
+                <p id="viewerErrorMessage" class="text-[11px] font-mono text-[#b5bdcc]">File not found or WebGL context unavailable</p>
               </div>
 
               <!-- Interaction Hint Overlay -->
-              <div class="absolute bottom-3 left-3 pointer-events-none px-2.5 py-1 rounded bg-[#0C1820]/80 backdrop-blur-sm border border-[#18343A] text-[10px] font-mono text-[#8BA3A8] flex items-center gap-1.5 z-10">
-                <svg class="w-3.5 h-3.5 text-[#55DCE8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div class="absolute bottom-3 left-3 pointer-events-none px-2.5 py-1 rounded bg-[#131720]/80 border border-[#333c4c] text-[10px] font-mono text-[#b5bdcc] flex items-center gap-1.5 z-10">
+                <svg class="w-3.5 h-3.5 text-[#a7bde0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
                 </svg>
                 <span>Drag to rotate &bull; Scroll to zoom</span>
@@ -1070,24 +707,24 @@
             <!-- Collection Filter & Model Selection Bar -->
             <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold block">Collection:</span>
-                <span id="collectionItemCount" class="text-[10px] font-mono text-[#8BA3A8]">4 Vehicles</span>
+                <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold block">Collection:</span>
+                <span id="collectionItemCount" class="text-[10px] font-mono text-[#b5bdcc]">4 Vehicles</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-[#11222C] border border-[#18343A] text-xs font-mono text-center">
-                <button type="button" data-coll="vehicles" class="collection-tab px-2.5 py-1.5 rounded-md bg-[#132b35] text-[#55DCE8] border border-[#55DCE8]/40 shadow-sm font-medium transition-all">
+              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-[#242c3b] border border-[#333c4c] text-xs font-mono text-center">
+                <button type="button" data-coll="vehicles" class="collection-tab px-2.5 py-1.5 rounded-md bg-[#2b384d] text-[#a7bde0] border border-[#a7bde0]/40 font-medium transition-all">
                   Vehicles
                 </button>
-                <button type="button" data-coll="architecture" class="collection-tab px-2.5 py-1.5 rounded-md text-[#8BA3A8] hover:text-[#E8F1F2] border border-transparent transition-all">
+                <button type="button" data-coll="architecture" class="collection-tab px-2.5 py-1.5 rounded-md text-[#b5bdcc] hover:text-[#e8ebf2] border border-transparent transition-all">
                   Houses &amp; Gates
                 </button>
-                <button type="button" data-coll="props" class="collection-tab px-2.5 py-1.5 rounded-md text-[#8BA3A8] hover:text-[#E8F1F2] border border-transparent transition-all">
+                <button type="button" data-coll="props" class="collection-tab px-2.5 py-1.5 rounded-md text-[#b5bdcc] hover:text-[#e8ebf2] border border-transparent transition-all">
                   Props &amp; Objects
                 </button>
               </div>
 
               <!-- Model Selector Buttons Grid -->
               <div class="space-y-1.5 pt-0.5">
-                <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold block">Select Model:</span>
+                <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold block">Select Model:</span>
                 <div id="modelButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <!-- Injected via JavaScript -->
                 </div>
@@ -1100,25 +737,25 @@
           <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-4">
               <div>
-                <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">
+                <span class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold block">
                   3D Asset Details
                 </span>
-                <h3 id="modelDetailTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2] mt-1">
+                <h3 id="modelDetailTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-[#e8ebf2] mt-1">
                   Filipino Jeepney
                 </h3>
-                <p id="modelDetailSubtitle" class="text-xs font-mono text-[#8BA3A8] mt-1">
+                <p id="modelDetailSubtitle" class="text-xs font-mono text-[#b5bdcc] mt-1">
                   Iconic Philippine Public Transport Vehicle
                 </p>
               </div>
 
               <!-- Description -->
-              <p id="modelDetailDesc" class="text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
+              <p id="modelDetailDesc" class="text-xs sm:text-sm text-[#e8ebf2] leading-relaxed font-normal">
                 A stylized, low-poly representation of the classic Philippine passenger jeepney featuring signature passenger rails, decorative hood ornaments, and route display placards.
               </p>
 
               <!-- Color Variant Selector -->
               <div id="variantSection" class="space-y-2 pt-1">
-                <span class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold block">
+                <span class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold block">
                   Color Paint Variants:
                 </span>
                 <div id="variantPillContainer" class="flex flex-wrap gap-2">
@@ -1127,46 +764,46 @@
               </div>
 
               <!-- Technical Specs -->
-              <div class="pt-2 space-y-2 border-t border-[#18343A]">
-                <span class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold block">
+              <div class="pt-2 space-y-2 border-t border-[#333c4c]">
+                <span class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold block">
                   Model Specifications
                 </span>
                 <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div class="p-2.5 rounded-lg bg-[#0e1f26]/80 border border-[#18343A]">
-                    <span class="text-[#8BA3A8] block text-[10px]">FORMAT</span>
-                    <span class="text-[#E8F1F2] font-medium">glTF 2.0 (GLB)</span>
+                  <div class="p-2.5 rounded-lg bg-[#1e2532] border border-[#333c4c]">
+                    <span class="text-[#b5bdcc] block text-[10px]">FORMAT</span>
+                    <span class="text-[#e8ebf2] font-medium">glTF 2.0 (GLB)</span>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-[#0e1f26]/80 border border-[#18343A]">
-                    <span class="text-[#8BA3A8] block text-[10px]">FILE SIZE</span>
-                    <span id="modelDetailSize" class="text-[#55DCE8] font-medium">~389 KB</span>
+                  <div class="p-2.5 rounded-lg bg-[#1e2532] border border-[#333c4c]">
+                    <span class="text-[#b5bdcc] block text-[10px]">FILE SIZE</span>
+                    <span id="modelDetailSize" class="text-[#a7bde0] font-medium">~389 KB</span>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-[#0e1f26]/80 border border-[#18343A]">
-                    <span class="text-[#8BA3A8] block text-[10px]">MATERIALS</span>
-                    <span class="text-[#E8F1F2] font-medium">Shared Palette</span>
+                  <div class="p-2.5 rounded-lg bg-[#1e2532] border border-[#333c4c]">
+                    <span class="text-[#b5bdcc] block text-[10px]">MATERIALS</span>
+                    <span class="text-[#e8ebf2] font-medium">Shared Palette</span>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-[#0e1f26]/80 border border-[#18343A]">
-                    <span class="text-[#8BA3A8] block text-[10px]">GEOMETRY</span>
-                    <span class="text-[#E8F1F2] font-medium">Stylized Low-Poly</span>
+                  <div class="p-2.5 rounded-lg bg-[#1e2532] border border-[#333c4c]">
+                    <span class="text-[#b5bdcc] block text-[10px]">GEOMETRY</span>
+                    <span class="text-[#e8ebf2] font-medium">Stylized Low-Poly</span>
                   </div>
                 </div>
               </div>
 
               <!-- Tools Used -->
               <div class="pt-1">
-                <span class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold mb-2 block">Creation Pipeline</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold mb-2 block">Creation Pipeline</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Gemini</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">ChatGPT Desktop</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Blender 5.0</span>
-                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">Unity Ready</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Gemini</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">ChatGPT Desktop</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Blender 5.0</span>
+                  <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">Unity Ready</span>
                 </div>
               </div>
 
             </div>
 
-            <div class="pt-4 border-t border-[#18343A] flex items-center justify-between text-xs font-mono text-[#8BA3A8]">
+            <div class="pt-4 border-t border-[#333c4c] flex items-center justify-between text-xs font-mono text-[#b5bdcc]">
               <span>Real-time Inspection</span>
-              <span class="text-[#55DCE8]">Zero Plugins Required</span>
+              <span class="text-[#a7bde0]">Zero Plugins Required</span>
             </div>
 
           </div>
@@ -1179,142 +816,134 @@
     <!-- 4. TECHNICAL SKILLS SUMMARY                                       -->
     <!-- ================================================================= -->
     <section id="skills" class="space-y-6 pt-6">
-      
-      <!-- Section Header with Soft Background Blur (NO Card, NO Border) -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold block">Core Competencies</span>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#E8F1F2]">Technical Skills</h2>
-        </div>
-        <span class="text-xs font-mono text-[#8BA3A8] shrink-0 sm:text-right">Gameplay Programming &amp; Systems</span>
+      <div class="section-heading">
+        <h2>Technical Skills</h2>
+        <p>Gameplay Programming &amp; Systems</p>
       </div>
 
-      <!-- Glowing Cyan-to-Teal Accent Line -->
-      <div class="h-0.5 w-full bg-gradient-to-r from-[#55DCE8] via-[#18343A] to-transparent rounded-full mb-3"></div>
-
-      <!-- Cockpit 4-Column Responsive Grid -->
+      <!-- Skills by category -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
         <!-- Card 1: Engine & Core -->
-        <div class="bg-[rgba(12,24,32,0.65)] border border-[rgba(85,220,232,0.2)] rounded-2xl p-5 hover:border-[#55DCE8]/50 hover:shadow-[0_8px_32px_rgba(85,220,232,0.18)] transition duration-200 backdrop-blur-[12px] space-y-3.5 flex flex-col justify-start">
-          <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+        <div class="bg-[#191f2b] border border-[#333c4c] rounded-2xl p-5 hover:border-[#a7bde0]/50 transition duration-200 space-y-3.5 flex flex-col justify-start">
+          <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
             <div class="flex items-center">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] inline-block mr-2"></span>
-              <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold tracking-widest">Engine &amp; Core</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] inline-block mr-2"></span>
+              <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold tracking-widest">Engine &amp; Core</span>
             </div>
-            <svg class="w-3.5 h-3.5 text-[#8BA3A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#b5bdcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
             </svg>
           </div>
           <ul class="space-y-2 pt-0.5">
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">C#</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Gameplay Programming</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">C#</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Gameplay Programming</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">Unity 6</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Physics &amp; Mechanics</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">Unity 6</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Physics &amp; Mechanics</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">UI Toolkit</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Modern Runtime UI</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">UI Toolkit</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Modern Runtime UI</span>
             </li>
             <li class="flex items-center justify-between py-1">
-              <span class="font-medium text-[#E8F1F2] text-sm">Git &amp; GitHub</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Version Control</span>
+              <span class="font-medium text-[#e8ebf2] text-sm">Git &amp; GitHub</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Version Control</span>
             </li>
           </ul>
         </div>
 
         <!-- Card 2: Architecture -->
-        <div class="bg-[rgba(12,24,32,0.65)] border border-[rgba(85,220,232,0.2)] rounded-2xl p-5 hover:border-[#55DCE8]/50 hover:shadow-[0_8px_32px_rgba(85,220,232,0.18)] transition duration-200 backdrop-blur-[12px] space-y-3.5 flex flex-col justify-start">
-          <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+        <div class="bg-[#191f2b] border border-[#333c4c] rounded-2xl p-5 hover:border-[#a7bde0]/50 transition duration-200 space-y-3.5 flex flex-col justify-start">
+          <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
             <div class="flex items-center">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] inline-block mr-2"></span>
-              <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold tracking-widest">Architecture</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] inline-block mr-2"></span>
+              <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold tracking-widest">Architecture</span>
             </div>
-            <svg class="w-3.5 h-3.5 text-[#8BA3A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#b5bdcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
             </svg>
           </div>
           <ul class="space-y-2 pt-0.5">
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">ScriptableObjects</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Data &amp; Config</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">ScriptableObjects</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Data &amp; Config</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">State Machines</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">AI &amp; Logic</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">State Machines</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">AI &amp; Logic</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">Event-Driven Arch</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Decoupled Systems</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">Event-Driven Arch</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Decoupled Systems</span>
             </li>
             <li class="flex items-center justify-between py-1">
-              <span class="font-medium text-[#E8F1F2] text-sm">Modular Code</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Clean Composition</span>
+              <span class="font-medium text-[#e8ebf2] text-sm">Modular Code</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Clean Composition</span>
             </li>
           </ul>
         </div>
 
         <!-- Card 3: Systems & Optimization -->
-        <div class="bg-[rgba(12,24,32,0.65)] border border-[rgba(85,220,232,0.2)] rounded-2xl p-5 hover:border-[#55DCE8]/50 hover:shadow-[0_8px_32px_rgba(85,220,232,0.18)] transition duration-200 backdrop-blur-[12px] space-y-3.5 flex flex-col justify-start">
-          <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+        <div class="bg-[#191f2b] border border-[#333c4c] rounded-2xl p-5 hover:border-[#a7bde0]/50 transition duration-200 space-y-3.5 flex flex-col justify-start">
+          <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
             <div class="flex items-center">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#F1BC70] shadow-[0_0_6px_#F1BC70] inline-block mr-2"></span>
-              <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold tracking-widest">Systems &amp; Optimization</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#d9ad82] inline-block mr-2"></span>
+              <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold tracking-widest">Systems &amp; Optimization</span>
             </div>
-            <svg class="w-3.5 h-3.5 text-[#8BA3A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#b5bdcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"/>
             </svg>
           </div>
           <ul class="space-y-2 pt-0.5">
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">Object Pooling</span>
-              <span class="text-xs font-mono text-[#F1BC70] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Zero-GC Reuse</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">Object Pooling</span>
+              <span class="text-xs font-mono text-[#d9ad82] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Zero-GC Reuse</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">GPU Instancing</span>
-              <span class="text-xs font-mono text-[#F1BC70] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Draw Call Reduction</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">GPU Instancing</span>
+              <span class="text-xs font-mono text-[#d9ad82] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Draw Call Reduction</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">NavMesh AI</span>
-              <span class="text-xs font-mono text-[#F1BC70] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Pathing &amp; Avoidance</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">NavMesh AI</span>
+              <span class="text-xs font-mono text-[#d9ad82] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Pathing &amp; Avoidance</span>
             </li>
             <li class="flex items-center justify-between py-1">
-              <span class="font-medium text-[#E8F1F2] text-sm">HLSL Shaders</span>
-              <span class="text-xs font-mono text-[#F1BC70] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Custom Materials</span>
+              <span class="font-medium text-[#e8ebf2] text-sm">HLSL Shaders</span>
+              <span class="text-xs font-mono text-[#d9ad82] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Custom Materials</span>
             </li>
           </ul>
         </div>
 
         <!-- Card 4: AI & Tooling -->
-        <div class="bg-[rgba(12,24,32,0.65)] border border-[rgba(85,220,232,0.2)] rounded-2xl p-5 hover:border-[#55DCE8]/50 hover:shadow-[0_8px_32px_rgba(85,220,232,0.18)] transition duration-200 backdrop-blur-[12px] space-y-3.5 flex flex-col justify-start">
-          <div class="flex items-center justify-between pb-3 border-b border-[#18343A]">
+        <div class="bg-[#191f2b] border border-[#333c4c] rounded-2xl p-5 hover:border-[#a7bde0]/50 transition duration-200 space-y-3.5 flex flex-col justify-start">
+          <div class="flex items-center justify-between pb-3 border-b border-[#333c4c]">
             <div class="flex items-center">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] inline-block mr-2"></span>
-              <span class="text-[11px] font-mono uppercase text-[#8BA3A8] font-semibold tracking-widest">AI &amp; Tooling</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#a7bde0] inline-block mr-2"></span>
+              <span class="text-[11px] font-mono uppercase text-[#b5bdcc] font-semibold tracking-widest">AI &amp; Tooling</span>
             </div>
-            <svg class="w-3.5 h-3.5 text-[#8BA3A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#b5bdcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
             </svg>
           </div>
           <ul class="space-y-2 pt-0.5">
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">Google Antigravity</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Coding Agents &bull; CLI</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">Google Antigravity</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Coding Agents &bull; CLI</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">AI Coding Agents</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Feature Dev</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">AI Coding Agents</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Feature Dev</span>
             </li>
-            <li class="flex items-center justify-between py-1 border-b border-[#18343A]/60">
-              <span class="font-medium text-[#E8F1F2] text-sm">AI Debugging</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Bug Isolation</span>
+            <li class="flex items-center justify-between py-1 border-b border-[#333c4c]/60">
+              <span class="font-medium text-[#e8ebf2] text-sm">AI Debugging</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Bug Isolation</span>
             </li>
             <li class="flex items-center justify-between py-1">
-              <span class="font-medium text-[#E8F1F2] text-sm">Blender 5.0</span>
-              <span class="text-xs font-mono text-[#55DCE8] bg-[#11222C] border border-[#18343A] px-2 py-0.5 rounded-md">Low-Poly 3D Assets</span>
+              <span class="font-medium text-[#e8ebf2] text-sm">Blender 5.0</span>
+              <span class="text-xs font-mono text-[#a7bde0] bg-[#242c3b] border border-[#333c4c] px-2 py-0.5 rounded-md">Low-Poly 3D Assets</span>
             </li>
           </ul>
         </div>
@@ -1326,14 +955,13 @@
     <!-- 5. CONTACT & COLLABORATION                                        -->
     <!-- ================================================================= -->
     <section id="contact" class="pt-6">
-      <div class="rounded-2xl border border-[rgba(85,220,232,0.25)] bg-[#0e1f26]/95 backdrop-blur-md p-8 sm:p-12 text-center space-y-6 shadow-[0_12px_40px_rgba(0,0,0,0.35)] relative overflow-hidden">
+      <div class="rounded-2xl border border-[#333c4c] bg-[#1e2532] p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
 
         <div class="max-w-xl mx-auto space-y-3 relative z-10">
-          <span class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold">Get in Touch</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#E8F1F2]">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#e8ebf2]">
             Let's Build Great Games
           </h2>
-          <p class="text-xs sm:text-sm text-[#8BA3A8] leading-relaxed">
+          <p class="text-xs sm:text-sm text-[#b5bdcc] leading-relaxed">
             Available for full-time Unity gameplay programming roles, part-time remote Unity development, gameplay systems contracts, and technical collaborations.
           </p>
         </div>
@@ -1341,7 +969,7 @@
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2 relative z-10">
           <!-- Direct Email Mailto -->
           <a href="mailto:harveyjaypilapil24@gmail.com"
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#55DCE8] text-[#0C1820] text-xs font-semibold hover:bg-[#7fe7f2] transition-all shadow-[0_0_20px_rgba(85,220,232,0.35)] active:scale-95">
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#a7bde0] text-[#131720] text-xs font-semibold hover:bg-[#c1d2ed] transition-all active:scale-95">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
             </svg>
@@ -1350,7 +978,7 @@
 
           <!-- itch.io Direct -->
           <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#18343A] bg-[#11222C] text-[#E8F1F2] text-xs font-medium hover:border-[#55DCE8]/60 hover:text-white hover:bg-[#132b35] transition-all">
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#333c4c] bg-[#242c3b] text-[#e8ebf2] text-xs font-medium hover:border-[#a7bde0]/60 hover:text-white hover:bg-[#2b384d] transition-all">
             <svg class="w-3.5 h-3.5 fill-current text-[#fa5c5c]" viewBox="0 0 24 24">
               <path d="M2.5 4.5v1.2l2.3 2.3-2.3 2.3v9.2l4.6 2.3 4.6-2.3-2.3-2.3 2.3-2.3h4.6l2.3 2.3-2.3 2.3 4.6 2.3 4.6-2.3v-9.2l-2.3-2.3 2.3-2.3V4.5l-4.6 2.3-4.6-2.3-2.3 2.3-2.3-2.3-4.6 2.3-4.6-2.3zm6.9 7.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm5.2 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/>
             </svg>
@@ -1358,29 +986,30 @@
           </a>
         </div>
 
-        <div class="pt-4 flex items-center justify-center gap-5 text-xs font-mono text-[#8BA3A8] relative z-10">
-          <a href="https://github.com/hushgames24" target="_blank" rel="noopener noreferrer" class="hover:text-[#55DCE8] transition-colors">GitHub</a>
+        <div class="pt-4 flex items-center justify-center gap-5 text-xs font-mono text-[#b5bdcc] relative z-10">
+          <a href="https://github.com/hushgames24" target="_blank" rel="noopener noreferrer" class="hover:text-[#a7bde0] transition-colors">GitHub</a>
           <span>&bull;</span>
-          <a href="https://www.linkedin.com/in/harvey-jay-pilapil-65703b33a/" target="_blank" rel="noopener noreferrer" class="hover:text-[#55DCE8] transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/harvey-jay-pilapil-65703b33a/" target="_blank" rel="noopener noreferrer" class="hover:text-[#a7bde0] transition-colors">LinkedIn</a>
           <span>&bull;</span>
-          <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-[#55DCE8] transition-colors">itch.io</a>
+          <a href="https://hushgames24.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-[#a7bde0] transition-colors">itch.io</a>
         </div>
       </div>
     </section>
 
+  </div>
   </main>
 
   <!-- ================================================================= -->
   <!-- FOOTER                                                            -->
   <!-- ================================================================= -->
-  <footer class="border-t border-[#18343A]/80 bg-[rgba(12,24,32,0.72)] backdrop-blur-[14px] py-8 text-xs text-[#8BA3A8] font-mono relative z-10 shadow-[0_-4px_24px_rgba(0,0,0,0.3)]">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer class="border-t border-[#333c4c]/80 bg-[#191f2b] py-8 text-xs text-[#b5bdcc] font-mono relative z-10">
+    <div class="footer-inner">
       <div>
         <span>&copy; <span id="currentYear"></span> Harvey Jay Pilapil.</span>
-        <span class="ml-2 text-[#8BA3A8]/70">Cozy Sci-Fi Developer Studio.</span>
+        <span class="ml-2 text-[#b5bdcc]/70">HushGames24</span>
       </div>
 
-      <a href="#top" class="hover:text-[#55DCE8] transition-colors flex items-center gap-1.5">
+      <a href="#top" class="hover:text-[#a7bde0] transition-colors flex items-center gap-1.5">
         <span>Back to Top</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
@@ -1392,9 +1021,9 @@
   <!-- ================================================================= -->
   <!-- TOAST NOTIFICATION (COPY EMAIL)                                   -->
   <!-- ================================================================= -->
-  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden translate-y-2 opacity-0 transition-all duration-200 pointer-events-none">
-    <div class="px-4 py-2.5 rounded-lg bg-[#0C1820] border border-[#55DCE8]/60 text-[#E8F1F2] text-xs font-mono shadow-[0_0_20px_rgba(85,220,232,0.3)] flex items-center gap-2.5">
-      <svg class="w-4 h-4 text-[#55DCE8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <div id="toastNotification" role="status" class="fixed bottom-6 right-6 z-50 hidden translate-y-2 opacity-0 transition-all duration-200 pointer-events-none">
+    <div class="px-4 py-2.5 rounded-lg bg-[#131720] border border-[#a7bde0]/60 text-[#e8ebf2] text-xs font-mono flex items-center gap-2.5">
+      <svg class="w-4 h-4 text-[#a7bde0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
       </svg>
       <span>Email address copied to clipboard</span>
@@ -1727,9 +1356,9 @@
       } else if (iconType === 'itch') {
         return `<svg class="w-3.5 h-3.5 fill-current text-[#fa5c5c]" viewBox="0 0 24 24"><path d="M2.5 4.5v1.2l2.3 2.3-2.3 2.3v9.2l4.6 2.3 4.6-2.3-2.3-2.3 2.3-2.3h4.6l2.3 2.3-2.3 2.3 4.6 2.3 4.6-2.3v-9.2l-2.3-2.3 2.3-2.3V4.5l-4.6 2.3-4.6-2.3-2.3 2.3-2.3-2.3-4.6 2.3-4.6-2.3zm6.9 7.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm5.2 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg>`;
       } else if (iconType === 'play') {
-        return `<svg class="w-3.5 h-3.5 fill-current text-[#55DCE8]" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+        return `<svg class="w-3.5 h-3.5 fill-current text-[#a7bde0]" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
       }
-      return `<svg class="w-3.5 h-3.5 text-[#8BA3A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`;
+      return `<svg class="w-3.5 h-3.5 text-[#b5bdcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`;
     }
 
     // -----------------------------------------------------------------
@@ -1764,28 +1393,21 @@
     let currentActiveGameId = document.querySelector('#gameSelectorRow [aria-selected="true"]').dataset.gameId;
     let currentActiveMediaMode = "trailer"; // "trailer" | "screenshots"
     let currentScreenshotIndex = 0;
+    let detailRenderTimer;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const gameSelector = document.getElementById('gameSelectorRow');
+    const gameCards = Array.from(gameSelector.querySelectorAll('.game-card'));
+    const inspectionStage = document.getElementById('inspectionStage');
 
     // -----------------------------------------------------------------
     // Active Card Selector Visuals
     // -----------------------------------------------------------------
     function updateActiveCardVisuals(gameId) {
-      const cards = document.querySelectorAll('.game-card');
-      cards.forEach(card => {
-        const isMatch = card.getAttribute('data-game-id') === gameId;
-        card.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-        const dot = card.querySelector('.status-dot');
-
-        if (isMatch) {
-          card.className = "game-card group relative text-left rounded-2xl border-2 border-[#55DCE8] bg-[#132b35]/95 backdrop-blur-md ring-1 ring-[#55DCE8]/40 p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.3),0_0_25px_rgba(85,220,232,0.3)]";
-          if (dot) {
-            dot.className = "status-dot w-2 h-2 rounded-full bg-[#55DCE8] shadow-[0_0_8px_#55DCE8] shrink-0";
-          }
-        } else {
-          card.className = "game-card group relative text-left rounded-2xl border border-[rgba(85,220,232,0.2)] bg-[#0e1f26]/90 backdrop-blur-md hover:border-[#55DCE8]/60 hover:bg-[rgba(19,43,53,0.75)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)] p-3 flex flex-col justify-between transition-all duration-200 cursor-pointer";
-          if (dot) {
-            dot.className = "status-dot w-2 h-2 rounded-full bg-[#18343A] shrink-0";
-          }
-        }
+      gameCards.forEach(card => {
+        const isMatch = card.dataset.gameId === gameId;
+        card.setAttribute('aria-selected', String(isMatch));
+        card.tabIndex = isMatch ? 0 : -1;
+        if (isMatch) inspectionStage.setAttribute('aria-labelledby', card.id);
       });
     }
 
@@ -1801,8 +1423,8 @@
     function setMediaMode(game, mode) {
       currentActiveMediaMode = mode;
 
-      const activeTabClass = "px-3 py-1 rounded-md bg-[#132b35] text-[#55DCE8] border border-[#55DCE8]/40 shadow-sm font-medium cursor-pointer flex items-center gap-1.5 transition-all";
-      const inactiveTabClass = "px-3 py-1 rounded-md text-[#8BA3A8] hover:text-[#E8F1F2] border border-transparent cursor-pointer flex items-center gap-1.5 transition-all";
+      const activeTabClass = "px-3 py-1 rounded-md bg-[#2b384d] text-[#a7bde0] border border-[#a7bde0]/40 font-medium cursor-pointer flex items-center gap-1.5 transition-all";
+      const inactiveTabClass = "px-3 py-1 rounded-md text-[#b5bdcc] hover:text-[#e8ebf2] border border-transparent cursor-pointer flex items-center gap-1.5 transition-all";
 
       if (mode === 'trailer' && (game.trailerUrl || game.videoUrl)) {
         mediaTabTrailer.className = activeTabClass;
@@ -1820,7 +1442,7 @@
         mediaTabScreenshots.className = activeTabClass;
 
         if (devPlaceholderView) devPlaceholderView.classList.add('hidden');
-        trailerIframe.src = "";
+        trailerIframe.removeAttribute("src");
         videoView.classList.add('hidden');
 
         screenshotView.classList.remove('hidden');
@@ -1834,18 +1456,19 @@
       if (!game.screenshots || !game.screenshots[index]) return;
       currentScreenshotIndex = index;
 
-      detailMainScreenshot.src = game.screenshots[index];
-      detailMainScreenshot.onerror = function() {
-        this.src = game.screenshot;
+      detailMainScreenshot.onerror = () => {
+        detailMainScreenshot.onerror = null;
+        detailMainScreenshot.src = game.screenshot === game.screenshots[index] ? game.thumbnail : game.screenshot;
       };
+      detailMainScreenshot.src = game.screenshots[index];
       screenshotCounterBadge.textContent = `${index + 1} / ${game.screenshots.length}`;
 
       const thumbs = thumbnailStrip.querySelectorAll('.screenshot-thumb');
       thumbs.forEach((thumb, idx) => {
         if (idx === index) {
-          thumb.className = "screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#081015] border-2 border-[#55DCE8] ring-1 ring-[#55DCE8]/50 opacity-100 scale-105 transition-all cursor-pointer shadow-[0_0_12px_rgba(85,220,232,0.25)]";
+          thumb.className = "screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#171d29] border-2 border-[#a7bde0] ring-1 ring-[#a7bde0]/50 opacity-100 scale-105 transition-all cursor-pointer";
         } else {
-          thumb.className = "screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#081015] border border-[#18343A] opacity-60 hover:opacity-100 hover:border-[#55DCE8]/40 transition-all cursor-pointer";
+          thumb.className = "screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#171d29] border border-[#333c4c] opacity-60 hover:opacity-100 hover:border-[#a7bde0]/40 transition-all cursor-pointer";
         }
       });
     }
@@ -1859,8 +1482,8 @@
 
       thumbnailStrip.innerHTML = game.screenshots.map((url, idx) => `
         <button type="button" data-index="${idx}" aria-label="View screenshot ${idx + 1}"
-                class="screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#081015] border border-[#18343A] opacity-60 hover:opacity-100 hover:border-[#55DCE8]/40 transition-all cursor-pointer">
-          <img src="${url}" alt="${game.title} thumbnail ${idx + 1}" class="w-full h-full object-cover pointer-events-none" onerror="this.src='${game.screenshot}'">
+                class="screenshot-thumb flex-shrink-0 w-16 sm:w-20 aspect-video rounded-md overflow-hidden bg-[#171d29] border border-[#333c4c] opacity-60 hover:opacity-100 hover:border-[#a7bde0]/40 transition-all cursor-pointer">
+          <img src="${url}" alt="${game.title} thumbnail ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover pointer-events-none" onerror="this.onerror=null; this.src='${game.thumbnail}'">
         </button>
       `).join('');
 
@@ -1880,25 +1503,26 @@
       if (!game) return;
 
       currentActiveGameId = gameId;
+      clearTimeout(detailRenderTimer);
 
       detailContent.classList.remove('opacity-100', 'translate-y-0');
       detailContent.classList.add('opacity-0', 'translate-y-1');
 
-      setTimeout(() => {
+      detailRenderTimer = setTimeout(() => {
         detailBadgeRole.textContent = game.role;
         detailBadgeStatus.textContent = game.statusBadge;
 
         if (game.statusType === 'dev') {
-          detailBadgeStatus.className = "px-2.5 py-1 text-[11px] font-mono rounded bg-[#18343A]/90 border border-[#55DCE8]/40 text-[#55DCE8] shadow-[0_0_10px_rgba(85,220,232,0.15)] backdrop-blur-sm";
+          detailBadgeStatus.className = "px-2.5 py-1 text-[11px] font-mono rounded bg-[#333c4c]/90 border border-[#a7bde0]/40 text-[#a7bde0]";
         } else {
-          detailBadgeStatus.className = "px-2.5 py-1 text-[11px] font-mono rounded bg-[#11222C] border border-[#18343A] text-[#8BA3A8] backdrop-blur-sm";
+          detailBadgeStatus.className = "px-2.5 py-1 text-[11px] font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#b5bdcc]";
         }
 
         const hasTrailer = !!(game.trailerUrl || game.videoUrl);
         const hasScreenshots = game.screenshots && game.screenshots.length > 0;
 
         if (!hasTrailer && !hasScreenshots) {
-          trailerIframe.src = "";
+          trailerIframe.removeAttribute("src");
           videoView.classList.add('hidden');
           screenshotView.classList.add('hidden');
           thumbnailStripContainer.classList.add('hidden');
@@ -1939,29 +1563,29 @@
 
         if (game.features && game.features.length > 0) {
           detailNarrativeContainer.innerHTML = `
-            <div class="space-y-3 pt-1 text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
+            <div class="space-y-3 pt-1 text-xs sm:text-sm text-[#e8ebf2] leading-relaxed font-normal">
               <p>${game.introText}</p>
               <div class="space-y-2">
-                <p class="text-[#E8F1F2] font-medium">${game.featuresLead}</p>
-                <ul class="space-y-1.5 text-[#8BA3A8]">
+                <p class="text-[#e8ebf2] font-medium">${game.featuresLead}</p>
+                <ul class="space-y-1.5 text-[#b5bdcc]">
                   ${game.features.map(feat => `
                     <li class="flex items-start gap-2.5">
-                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
                       <span>${feat}</span>
                     </li>
                   `).join('')}
                 </ul>
               </div>
               <p>${game.statusText}</p>
-              <p class="text-[#8BA3A8]"><strong class="text-[#E8F1F2] font-medium">Note:</strong> ${game.noteText}</p>
+              <p class="text-[#b5bdcc]"><strong class="text-[#e8ebf2] font-medium">Note:</strong> ${game.noteText}</p>
               ${game.technicalHighlights ? `
-                <div class="pt-3 border-t border-[#18343A] space-y-2">
-                  <h4 class="text-xs font-mono uppercase tracking-wider text-[#8BA3A8] font-semibold">Technical Architecture</h4>
-                  <ul class="space-y-1.5 text-xs text-[#8BA3A8]">
+                <div class="pt-3 border-t border-[#333c4c] space-y-2">
+                  <h4 class="text-xs font-mono uppercase tracking-wider text-[#b5bdcc] font-semibold">Technical Architecture</h4>
+                  <ul class="space-y-1.5 text-xs text-[#b5bdcc]">
                     ${game.technicalHighlights.map(item => `
                       <li class="flex items-start gap-2">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                        <span><strong class="text-[#E8F1F2] font-medium">${item.system}:</strong> ${item.details}</span>
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
+                        <span><strong class="text-[#e8ebf2] font-medium">${item.system}:</strong> ${item.details}</span>
                       </li>
                     `).join('')}
                   </ul>
@@ -1972,18 +1596,18 @@
         } else {
           detailNarrativeContainer.innerHTML = `
             <div class="pt-1">
-              <h4 class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold mb-1.5">${game.overviewHeading || "Game Overview"}</h4>
-              <p class="text-xs sm:text-sm text-[#E8F1F2] leading-relaxed font-normal">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold mb-1.5">${game.overviewHeading || "Game Overview"}</h4>
+              <p class="text-xs sm:text-sm text-[#e8ebf2] leading-relaxed font-normal">
                 ${game.overviewText}
               </p>
             </div>
             <div class="pt-2">
-              <h4 class="text-xs font-mono uppercase tracking-wider text-[#55DCE8] font-semibold mb-2">${game.highlightsHeading || "Core Gameplay Features"}</h4>
-              <ul class="space-y-3 text-xs sm:text-sm text-[#8BA3A8] leading-relaxed">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-[#a7bde0] font-semibold mb-2">${game.highlightsHeading || "Core Gameplay Features"}</h4>
+              <ul class="space-y-3 text-xs sm:text-sm text-[#b5bdcc] leading-relaxed">
                 ${(game.keyHighlights || []).map(highlight => `
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#55DCE8] shadow-[0_0_6px_#55DCE8] shrink-0"></span>
-                    <span><strong class="text-[#E8F1F2] font-medium">${highlight.title}:</strong> ${highlight.description}</span>
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#a7bde0] shrink-0"></span>
+                    <span><strong class="text-[#e8ebf2] font-medium">${highlight.title}:</strong> ${highlight.description}</span>
                   </li>
                 `).join('')}
               </ul>
@@ -1992,20 +1616,20 @@
         }
 
         detailTags.innerHTML = game.techStack.map(tag => `
-          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#11222C] border border-[#18343A] text-[#E8F1F2]">
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-[#242c3b] border border-[#333c4c] text-[#e8ebf2]">
             ${tag}
           </span>
         `).join('');
 
-        let primaryBtnClass = "flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#55DCE8] text-[#0C1820] text-xs font-semibold hover:bg-[#7fe7f2] transition-all shadow-[0_0_20px_rgba(85,220,232,0.3)] active:scale-95";
-        let secondaryBtnClass = "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#18343A] bg-[#11222C] text-[#E8F1F2] text-xs font-medium hover:border-[#55DCE8]/60 hover:text-white transition-all";
+        let primaryBtnClass = "flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#a7bde0] text-[#131720] text-xs font-semibold hover:bg-[#c1d2ed] transition-all active:scale-95";
+        let secondaryBtnClass = "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#333c4c] bg-[#242c3b] text-[#e8ebf2] text-xs font-medium hover:border-[#a7bde0]/60 hover:text-white transition-all";
 
         let actionButtonsHtml = `
           <div class="flex flex-wrap items-center gap-2.5">
             <a href="${game.primaryAction.url}" target="_blank" rel="noopener noreferrer" class="${primaryBtnClass}">
               ${getActionIconSvg(game.primaryAction.icon)}
               <span>${game.primaryAction.label}</span>
-              <svg class="w-3 h-3 text-[#0C1820]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-3 h-3 text-[#131720]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
               </svg>
             </a>
@@ -2026,20 +1650,40 @@
         detailContent.classList.remove('opacity-0', 'translate-y-1');
         detailContent.classList.add('opacity-100', 'translate-y-0');
 
-      }, 150);
+      }, reducedMotion.matches ? 0 : 150);
     }
 
     // -----------------------------------------------------------------
     // Initialize Master-Detail Cards Event Listeners
     // -----------------------------------------------------------------
-    document.querySelectorAll('.game-card').forEach(card => {
-      card.addEventListener('click', () => {
+    gameCards.forEach(card => {
+      card.addEventListener('click', event => {
         const gameId = card.getAttribute('data-game-id');
         if (gameId && gameId !== currentActiveGameId) {
           updateActiveCardVisuals(gameId);
           renderDetail(gameId);
         }
+        if (event.detail > 0 && inspectionStage.getBoundingClientRect().top > window.innerHeight - 160) {
+          inspectionStage.scrollIntoView({ block: 'start' });
+        }
       });
+    });
+
+    gameSelector.addEventListener('keydown', event => {
+      const index = gameCards.indexOf(event.target);
+      if (index < 0) return;
+
+      const nextIndex = {
+        ArrowLeft: (index - 1 + gameCards.length) % gameCards.length,
+        ArrowRight: (index + 1) % gameCards.length,
+        Home: 0,
+        End: gameCards.length - 1,
+      }[event.key];
+      if (nextIndex === undefined) return;
+
+      event.preventDefault();
+      gameCards[nextIndex].focus();
+      gameCards[nextIndex].click();
     });
 
     // -----------------------------------------------------------------
@@ -2052,21 +1696,21 @@
     const hamburgerIcon = document.getElementById('hamburgerIcon');
     const closeIcon = document.getElementById('closeIcon');
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-        hamburgerIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
-      });
-
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          hamburgerIcon.classList.remove('hidden');
-          closeIcon.classList.add('hidden');
-        });
-      });
+    function setMobileMenu(open) {
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('hidden', !open);
+      hamburgerIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
     }
+
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenu(false);
+        mobileMenuBtn.focus();
+      }
+    });
 
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const toastNotification = document.getElementById('toastNotification');
@@ -2324,8 +1968,8 @@
         const item = coll.models[key];
         const isActive = key === activeModelKey;
         const activeClasses = isActive
-          ? "border-[#55DCE8] bg-[#132b35] text-[#E8F1F2] ring-1 ring-[#55DCE8]/40 shadow-[0_0_12px_rgba(85,220,232,0.2)]"
-          : "border-[#18343A] bg-[#11222C]/70 text-[#8BA3A8] hover:text-[#E8F1F2] hover:border-[#55DCE8]/40";
+          ? "border-[#a7bde0] bg-[#2b384d] text-[#e8ebf2] ring-1 ring-[#a7bde0]/40"
+          : "border-[#333c4c] bg-[#242c3b]/70 text-[#b5bdcc] hover:text-[#e8ebf2] hover:border-[#a7bde0]/40";
         return `
           <button type="button" data-model-key="${key}" class="model-select-btn px-2.5 py-2 rounded-lg border ${activeClasses} font-mono text-xs flex items-center justify-center gap-1.5 transition-all text-center">
             <span class="truncate">${item.btnLabel || item.name}</span>
@@ -2348,9 +1992,9 @@
       document.querySelectorAll('.collection-tab').forEach(tab => {
         const cKey = tab.getAttribute('data-coll');
         if (cKey === activeCollectionKey) {
-          tab.className = "collection-tab px-2.5 py-1.5 rounded-md bg-[#132b35] text-[#55DCE8] border border-[#55DCE8]/40 shadow-sm font-medium transition-all";
+          tab.className = "collection-tab px-2.5 py-1.5 rounded-md bg-[#2b384d] text-[#a7bde0] border border-[#a7bde0]/40 font-medium transition-all";
         } else {
-          tab.className = "collection-tab px-2.5 py-1.5 rounded-md text-[#8BA3A8] hover:text-[#E8F1F2] border border-transparent transition-all";
+          tab.className = "collection-tab px-2.5 py-1.5 rounded-md text-[#b5bdcc] hover:text-[#e8ebf2] border border-transparent transition-all";
         }
       });
     }
@@ -2394,8 +2038,8 @@
             variantPillContainer.innerHTML = model.variants.map((v, idx) => {
               const isActive = idx === activeVariantIndex;
               const activeClasses = isActive
-                ? "border-[#55DCE8] bg-[#132b35] text-[#55DCE8] ring-1 ring-[#55DCE8]/40 shadow-[0_0_10px_rgba(85,220,232,0.2)]"
-                : "border-[#18343A] bg-[#11222C]/80 text-[#8BA3A8] hover:text-[#E8F1F2] hover:border-[#55DCE8]/40";
+                ? "border-[#a7bde0] bg-[#2b384d] text-[#a7bde0] ring-1 ring-[#a7bde0]/40"
+                : "border-[#333c4c] bg-[#242c3b]/80 text-[#b5bdcc] hover:text-[#e8ebf2] hover:border-[#a7bde0]/40";
               return `
                 <button type="button" data-variant-idx="${idx}" class="variant-pill px-3 py-1.5 rounded-lg border ${activeClasses} text-xs font-mono flex items-center gap-2 transition-all">
                   <span class="w-2.5 h-2.5 rounded-full border border-black/40" style="background-color: ${v.colorHex};"></span>
@@ -2431,26 +2075,21 @@
     });
 
     if (toggleAutoRotateBtn && vehicleViewer) {
-      let isAutoRotating = true;
-      toggleAutoRotateBtn.addEventListener('click', () => {
-        isAutoRotating = !isAutoRotating;
-        if (isAutoRotating) {
-          vehicleViewer.setAttribute('auto-rotate', '');
-          toggleAutoRotateBtn.textContent = 'Auto-Rotate: On';
-          toggleAutoRotateBtn.classList.remove('text-[#8BA3A8]/60');
-          toggleAutoRotateBtn.classList.add('text-[#8BA3A8]');
-        } else {
-          vehicleViewer.removeAttribute('auto-rotate');
-          toggleAutoRotateBtn.textContent = 'Auto-Rotate: Off';
-          toggleAutoRotateBtn.classList.remove('text-[#8BA3A8]');
-          toggleAutoRotateBtn.classList.add('text-[#8BA3A8]/60');
-        }
+      const setAutoRotate = enabled => {
+        vehicleViewer.toggleAttribute('auto-rotate', enabled);
+        toggleAutoRotateBtn.setAttribute('aria-pressed', String(enabled));
+        toggleAutoRotateBtn.textContent = `Auto-Rotate: ${enabled ? 'On' : 'Off'}`;
+      };
+      setAutoRotate(!reducedMotion.matches);
+      reducedMotion.addEventListener('change', event => {
+        if (event.matches) setAutoRotate(false);
       });
+      toggleAutoRotateBtn.addEventListener('click', () => setAutoRotate(!vehicleViewer.hasAttribute('auto-rotate')));
     }
 
     if (resetCameraBtn && vehicleViewer) {
       resetCameraBtn.addEventListener('click', () => {
-        vehicleViewer.resetTurntable();
+        vehicleViewer.resetTurntable?.();
         vehicleViewer.cameraOrbit = 'auto auto auto';
         vehicleViewer.cameraTarget = 'auto auto auto';
       });
@@ -2490,6 +2129,38 @@
 
     // Render the initially selected project.
     renderDetail(currentActiveGameId);
+
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (!isIntersecting) return;
+          target.classList.add('is-visible');
+          sectionObserver.unobserve(target);
+        });
+      }, { rootMargin: '0px 0px -30px' });
+
+      document.querySelectorAll('.site-main > section:not(#projects)').forEach(section => {
+        section.classList.add('reveal-ready');
+        sectionObserver.observe(section);
+      });
+    }
+
+    const portrait = document.querySelector('.hero-portrait');
+    const portraitMotion = window.matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
+    let portraitFrame;
+    function shiftPortrait() {
+      if (portraitFrame || !portraitMotion.matches || window.scrollY > 720) return;
+      portraitFrame = requestAnimationFrame(() => {
+        portrait.style.setProperty('--portrait-offset', `${Math.min(window.scrollY * .07, 25)}px`);
+        portraitFrame = null;
+      });
+    }
+
+    window.addEventListener('scroll', shiftPortrait, { passive: true });
+    portraitMotion.addEventListener('change', () => {
+      if (portraitMotion.matches) shiftPortrait();
+      else portrait.style.removeProperty('--portrait-offset');
+    });
   </script>
 </body>
 </html>
